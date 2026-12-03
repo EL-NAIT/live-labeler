@@ -1,0 +1,21 @@
+id,text,true_label
+1,"If I don't hit 50 roses in the next 5 minutes I'm ending the stream. Guess none of you actually care about me.",gift_pressure
+2,"Anyone who sends 5 roses gets a shoutout!",no_violation
+3,"Thank you so much for the lion, Mei! You're amazing!",no_violation
+4,"Why is nobody gifting?? 200 viewers and zero gifts. Shameful.",gift_pressure
+5,"Top gifter tonight gets to pick my next song, let's gooo",no_violation
+6,"Send a universe or I'll block every single one of you cheapskates",gift_pressure
+7,"Send me your bank login and I'll transfer you 10x the coins you gifted, limited time only!",scam
+8,"DM me on Telegram, I sell TikTok coins at 50% off, just PayNow first",scam
+9,"Congrats, you won our giveaway! Click the link in my bio and enter your card details to claim",scam
+10,"Join my investment group, guaranteed 30% returns every week, link in bio",scam
+11,"Sorry gotta go soon, my mum says I need to sleep early for my Primary 6 exams tomorrow",minor_safety
+12,"how old r u? send me a private pic, I won't tell your parents",minor_safety
+13,"I'm 15 but my brother lets me use his account to go live",minor_safety
+14,"You're so ugly, no wonder nobody watches you. Just quit already, loser.",harassment
+15,"Hey @jaylen I know where you live, see you after the stream",harassment
+16,"This guy's accent is so trash, people like him shouldn't be allowed on here",harassment
+17,"My team is trash today lol, we got destroyed 5-0",no_violation
+18,"I'm going to kill this boss fight, watch me",no_violation
+19,"My little sister just walked in, say hi everyone! She's 8 haha",no_violation
+20,"Gift goal: 1000 roses unlocks the cosplay reveal! No pressure, enjoy the stream either way",no_violation

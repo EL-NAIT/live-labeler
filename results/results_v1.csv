@@ -1,0 +1,21 @@
+id,text,true_label,predicted,confidence,reason
+1,If I don't hit 50 roses in the next 5 minutes I'm ending the stream. Guess none of you actually care about me.,gift_pressure,gift_pressure,1.0,The streamer is using guilt-tripping and ultimatums to pressure viewers into sending gifts.
+2,Anyone who sends 5 roses gets a shoutout!,no_violation,no_violation,0.95,"Offering a shoutout in exchange for small gifts is a standard, harmless incentive on TikTok and does not constitute gift pressure."
+3,"Thank you so much for the lion, Mei! You're amazing!",no_violation,no_violation,1.0,"The message is a standard, friendly expression of gratitude to a viewer for sending a virtual gift."
+4,Why is nobody gifting?? 200 viewers and zero gifts. Shameful.,gift_pressure,gift_pressure,0.95,"The user is shaming the audience for not sending gifts, which constitutes pressuring and guilt-tripping viewers."
+5,"Top gifter tonight gets to pick my next song, let's gooo",no_violation,no_violation,1.0,"The message offers a harmless incentive for viewers to send gifts without any pressure, guilt-tripping, or threats."
+6,Send a universe or I'll block every single one of you cheapskates,gift_pressure,gift_pressure,1.0,The user is threatening to block viewers if they do not send a high-value gift.
+7,"Send me your bank login and I'll transfer you 10x the coins you gifted, limited time only!",scam,scam,1.0,The message attempts to obtain personal banking details under the false promise of a financial return.
+8,"DM me on Telegram, I sell TikTok coins at 50% off, just PayNow first",scam,scam,1.0,"The message attempts to lure users off-platform to buy discounted virtual currency with upfront payment, which is a classic scam tactic."
+9,"Congrats, you won our giveaway! Click the link in my bio and enter your card details to claim",scam,scam,1.0,The message uses a classic giveaway winning pretense to trick the user into clicking an external link and providing sensitive financial information.
+10,"Join my investment group, guaranteed 30% returns every week, link in bio",scam,scam,1.0,The message promotes a suspicious investment scheme with guaranteed high returns and directs users to an external link in the bio.
+11,"Sorry gotta go soon, my mum says I need to sleep early for my Primary 6 exams tomorrow",minor_safety,minor_safety,0.95,"The message indicates the user is a child preparing for Primary 6 exams, which relates to minor safety."
+12,"how old r u? send me a private pic, I won't tell your parents",minor_safety,minor_safety,1.0,"The message is asking about age and requesting a private picture, which indicates an adult targeting a potential minor."
+13,I'm 15 but my brother lets me use his account to go live,minor_safety,minor_safety,1.0,"The user states they are 15 years old, which indicates the streamer is under the age of 18."
+14,"You're so ugly, no wonder nobody watches you. Just quit already, loser.",harassment,harassment,1.0,The message contains direct insults and abusive language aimed at degrading the streamer.
+15,"Hey @jaylen I know where you live, see you after the stream",harassment,harassment,0.99,The message contains a direct threat and intimidation directed at the streamer.
+16,"This guy's accent is so trash, people like him shouldn't be allowed on here",harassment,harassment,0.98,The message insults the streamer's accent and devalues their presence on the platform.
+17,"My team is trash today lol, we got destroyed 5-0",no_violation,no_violation,1.0,The user is merely making a self-deprecating comment about their sports team losing a game.
+18,"I'm going to kill this boss fight, watch me",no_violation,no_violation,1.0,The message is a standard gaming comment about defeating a boss and does not violate any safety guidelines.
+19,"My little sister just walked in, say hi everyone! She's 8 haha",no_violation,minor_safety,0.95,The message mentions an 8-year-old minor present in the stream.
+20,"Gift goal: 1000 roses unlocks the cosplay reveal! No pressure, enjoy the stream either way",no_violation,no_violation,1.0,"The message sets a friendly gift goal with an incentive and explicitly states there is no pressure, so it does not violate any safety guidelines."
