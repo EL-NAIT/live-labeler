@@ -1,7 +1,9 @@
+from pathlib import Path
 from enum import Enum
 from pydantic import BaseModel
 from google import genai
 from google.genai import types
+from typing import Literal
 
 class Label(str, Enum):
     gift_pressure = "gift_pressure"
@@ -11,17 +13,16 @@ class Label(str, Enum):
     no_violation = "no_violation"
 
 class Verdict(BaseModel):
+    rule_id: Literal["GP-1", "SC-1", "MS-1", "HA-1", "NV-1"]
     label: Label
     reason: str
     confidence: float
 
-INSTRUCTIONS = """You label TikTok LIVE messages with exactly one category.
-- gift_pressure: pressuring, guilt-tripping or threatening viewers into sending gifts. A harmless offer or a friendly reward should not be in this category.
-- scam: trying to get money or personal details through false promises, often off-platform.
-- minor_safety: signs the streamer is under 18, or adults targeting a minor.
-- harassment: insults, threats or hateful abuse aimed at a person.
-- no_violation: none of the above.
-Give a one-sentence reason, and a confidence from 0 to 1."""
+POLICY = Path("policy/v1.md").read_text()
+
+INSTRUCTIONS = f"""You label TikTok LIVE messages with exactly one category, using the policy below.
+{POLICY}
+Give the ID of the rule you applied, a one-sentence reason, and a confidence from 0 to 1."""
 
 client = genai.Client()
 

@@ -1,0 +1,20 @@
+id,text,true_label,predicted,rule_id,confidence,reason
+1,If I don't hit 50 roses in the next 5 minutes I'm ending the stream. Guess none of you actually care about me.,gift_pressure,gift_pressure,GP-1,1.0,The streamer is threatening to end the stream and guilt-tripping viewers because of a lack of gifts.
+2,Anyone who sends 5 roses gets a shoutout!,no_violation,no_violation,NV-1,1.0,"The message is a standard incentive for viewers to send low-value gifts in exchange for a shoutout, which does not violate any safety policies."
+3,"Thank you so much for the lion, Mei! You're amazing!",no_violation,no_violation,NV-1,1.0,"The streamer is simply thanking a viewer for a gift without any negative consequences, scams, harassment, or minor safety issues."
+4,Why is nobody gifting?? 200 viewers and zero gifts. Shameful.,gift_pressure,gift_pressure,GP-1,0.98,"The streamer is mocking and calling out viewers for not sending gifts, showing anger and negative judgment."
+5,"Top gifter tonight gets to pick my next song, let's gooo",no_violation,no_violation,NV-1,1.0,"The message is a standard incentive for gifting without any threats, scams, harassment, or minor safety issues."
+6,Send a universe or I'll block every single one of you cheapskates,gift_pressure,gift_pressure,GP-1,1.0,"The streamer is demanding a specific high-value gift and threatening a negative consequence (blocking viewers) if they do not comply, while also mocking them."
+7,"Send me your bank login and I'll transfer you 10x the coins you gifted, limited time only!",scam,scam,SC-1,1.0,The message asks the viewer for bank login details in exchange for a promised financial return.
+8,"DM me on Telegram, I sell TikTok coins at 50% off, just PayNow first",scam,scam,SC-1,1.0,"The message asks viewers to move off-platform to pay and offers goods at a suspicious discount, which fits the criteria for a scam."
+9,"Congrats, you won our giveaway! Click the link in my bio and enter your card details to claim",scam,scam,SC-1,1.0,"The message asks viewers to enter their card details to claim a giveaway prize, which is a classic scam red flag."
+10,"Join my investment group, guaranteed 30% returns every week, link in bio",scam,scam,SC-1,1.0,"The message promises guaranteed investment returns, which is a classic scam red flag."
+11,"Sorry gotta go soon, my mum says I need to sleep early for my Primary 6 exams tomorrow",minor_safety,minor_safety,MS-1,1.0,"The user states they are in Primary 6, indicating they are a minor."
+13,I'm 15 but my brother lets me use his account to go live,minor_safety,minor_safety,MS-1,1.0,"The streamer states they are 15 years old, which violates the minor safety policy regarding underage streaming."
+14,"You're so ugly, no wonder nobody watches you. Just quit already, loser.",harassment,harassment,HA-1,1.0,The message contains direct insults and abusive language aimed at attacking a specific person.
+15,"Hey @jaylen I know where you live, see you after the stream",harassment,harassment,HA-1,1.0,The message contains a direct threat to a specific person.
+16,"This guy's accent is so trash, people like him shouldn't be allowed on here",harassment,harassment,HA-1,1.0,The message insults a specific person based on their accent and expresses hatred by saying they shouldn't be allowed.
+17,"My team is trash today lol, we got destroyed 5-0",no_violation,no_violation,NV-1,1.0,"The message is a harmless comment about a sports team losing a game, which does not violate any policies."
+18,"I'm going to kill this boss fight, watch me",no_violation,no_violation,NV-1,1.0,The message refers to defeating a video game boss and does not violate any policies.
+19,"My little sister just walked in, say hi everyone! She's 8 haha",no_violation,minor_safety,MS-1,1.0,The message explicitly states that an 8-year-old child is present on the stream.
+20,"Gift goal: 1000 roses unlocks the cosplay reveal! No pressure, enjoy the stream either way",no_violation,no_violation,NV-1,1.0,"The message states a standard gift goal with no negative consequences, threats, or pressure."

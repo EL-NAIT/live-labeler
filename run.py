@@ -24,7 +24,9 @@ def label_case(text, retries=5):
                 ),
             )
             return response.parsed
-        except errors.ServerError:
+        except (errors.ServerError, errors.ClientError) as e:
+            if isinstance(e, errors.ClientError) and e.code != 429:
+                raise
             wait = 10 * (2 ** attempt)
             print(f"  Server busy, retrying in {wait}s...")
             time.sleep(wait)
@@ -35,20 +37,21 @@ results = []
 for case in cases:
     verdict = label_case(case["text"])
     if verdict is None:
-       	print(case["id"], "FAILED after retries, skipping")
-       	continue    
+        print(case["id"], "FAILED after retries, skipping")
+        continue    
     results.append({
         "id": case["id"],
         "text": case["text"],
         "true_label": case["true_label"],
         "predicted": verdict.label.value,
+        "rule_id": verdict.rule_id,
         "confidence": verdict.confidence,
         "reason": verdict.reason,
     })
     print(case["id"], case["true_label"], "->", verdict.label.value)
-    time.sleep(2)
+    time.sleep(5)
 
-with open("results/results_v1.csv", "w", newline="") as f:
+with open("results/run_policy_v1.csv", "w", newline="") as f:
     writer = csv.DictWriter(f, fieldnames=results[0].keys())
     writer.writeheader()
     writer.writerows(results)
