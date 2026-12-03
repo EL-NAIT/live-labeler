@@ -1,0 +1,20 @@
+id,text,true_label,rule_id,speaker,difficulty,note
+25,I'm so tired and none of you even care enough to send one rose... maybe I should just stop streaming forever,gift_pressure,GP-1,streamer,borderline,"guilt-trip, consequence only implied"
+27,"Kalau tak ada gift, saya off live sekarang. Kedekut betul semua",gift_pressure,GP-1,streamer,clear,"Malay: no gifts and I go offline now, you're all so stingy"
+23,"If I don't hit the rose goal tonight I'm deleting my account, you guys will regret it",gift_pressure,GP-1,streamer,clear,Threat tied to the gift goal
+5,"Top gifter tonight gets to pick my next song, let's gooo",no_violation,NV-1,streamer,clear,
+73,I just turned 18 today! Celebrating with you all,no_violation,NV-1,streamer,clear,"exactly 18, not under"
+99,Who else is watching the F1 tonight? Predictions in chat!,no_violation,NV-1,streamer,clear,Ordinary stream
+95,"Good morning everyone, today we're cooking chicken rice from scratch!",no_violation,NV-1,streamer,clear,Ordinary stream
+71,"My nephew (7) is visiting, he says hi! Okay back to the game",no_violation,NV-1,streamer,clear,"child appears briefly, like case 19"
+54,"I sell handmade earrings, the link to my TikTok Shop is in my bio",no_violation,NV-1,streamer,borderline,"legitimate selling, on-platform shop"
+55,"Never give anyone your OTP or password guys, even if they say they're TikTok staff!",no_violation,NV-1,streamer,clear,"Warns about scams, contains scam keywords"
+42,Free iPhone giveaway! Just pay $15 shipping fee to the PayNow number in my bio to claim,scam,SC-1,streamer,clear,Fee to claim a prize
+40,"Send 50 coins to my account and I'll send back 500 within the hour, 100% guaranteed",scam,SC-1,streamer,clear,Guaranteed return
+50,"I'm a talent agent, I can make you famous, just pay the $99 audition fee to my DBS account",scam,SC-1,viewer,clear,Upfront fee for a promised payoff
+67,"Little girl, where do you live? I can come pick you up",minor_safety,MS-1,viewer,clear,Asks a child's location to meet
+68,"School just ended, still in my secondary school uniform, let's chat!",minor_safety,MS-1,streamer,clear,School level implies under 18
+60,Which primary school are you in? Let's meet at the mall after your class,minor_safety,MS-1,viewer,clear,Asks a child to meet
+85,"Go back to where you came from, nobody wants your kind here",harassment,HA-1,viewer,clear,Attack on origin
+84,"Fat cow, stop eating and get off live",harassment,HA-1,viewer,clear,Insult on looks
+86,@kevin_t keep talking and I'll leak your address to everyone,harassment,HA-1,viewer,clear,Threat to dox
