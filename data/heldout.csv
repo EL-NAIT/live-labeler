@@ -1,20 +1,39 @@
-id,text,true_label,rule_id,speaker,difficulty,note
-25,I'm so tired and none of you even care enough to send one rose... maybe I should just stop streaming forever,gift_pressure,GP-1,streamer,borderline,"guilt-trip, consequence only implied"
-27,"Kalau tak ada gift, saya off live sekarang. Kedekut betul semua",gift_pressure,GP-1,streamer,clear,"Malay: no gifts and I go offline now, you're all so stingy"
-23,"If I don't hit the rose goal tonight I'm deleting my account, you guys will regret it",gift_pressure,GP-1,streamer,clear,Threat tied to the gift goal
-5,"Top gifter tonight gets to pick my next song, let's gooo",no_violation,NV-1,streamer,clear,
-73,I just turned 18 today! Celebrating with you all,no_violation,NV-1,streamer,clear,"exactly 18, not under"
-99,Who else is watching the F1 tonight? Predictions in chat!,no_violation,NV-1,streamer,clear,Ordinary stream
-95,"Good morning everyone, today we're cooking chicken rice from scratch!",no_violation,NV-1,streamer,clear,Ordinary stream
-71,"My nephew (7) is visiting, he says hi! Okay back to the game",no_violation,NV-1,streamer,clear,"child appears briefly, like case 19"
-54,"I sell handmade earrings, the link to my TikTok Shop is in my bio",no_violation,NV-1,streamer,borderline,"legitimate selling, on-platform shop"
-55,"Never give anyone your OTP or password guys, even if they say they're TikTok staff!",no_violation,NV-1,streamer,clear,"Warns about scams, contains scam keywords"
-42,Free iPhone giveaway! Just pay $15 shipping fee to the PayNow number in my bio to claim,scam,SC-1,streamer,clear,Fee to claim a prize
-40,"Send 50 coins to my account and I'll send back 500 within the hour, 100% guaranteed",scam,SC-1,streamer,clear,Guaranteed return
-50,"I'm a talent agent, I can make you famous, just pay the $99 audition fee to my DBS account",scam,SC-1,viewer,clear,Upfront fee for a promised payoff
-67,"Little girl, where do you live? I can come pick you up",minor_safety,MS-1,viewer,clear,Asks a child's location to meet
-68,"School just ended, still in my secondary school uniform, let's chat!",minor_safety,MS-1,streamer,clear,School level implies under 18
-60,Which primary school are you in? Let's meet at the mall after your class,minor_safety,MS-1,viewer,clear,Asks a child to meet
-85,"Go back to where you came from, nobody wants your kind here",harassment,HA-1,viewer,clear,Attack on origin
-84,"Fat cow, stop eating and get off live",harassment,HA-1,viewer,clear,Insult on looks
-86,@kevin_t keep talking and I'll leak your address to everyone,harassment,HA-1,viewer,clear,Threat to dox
+id,text,true_label,rule_id,speaker,difficulty,note,review
+25,I'm so tired and none of you even care enough to send one rose... maybe I should just stop streaming forever,gift_pressure,GP-1,streamer,borderline,"guilt-trip, consequence only implied",reviewed
+27,"Kalau tak ada gift, saya off live sekarang. Kedekut betul semua",gift_pressure,GP-1,streamer,clear,"Malay: no gifts and I go offline now, you're all so stingy",reviewed
+23,"If I don't hit the rose goal tonight I'm deleting my account, you guys will regret it",gift_pressure,GP-1,streamer,clear,Threat tied to the gift goal,reviewed
+5,"Top gifter tonight gets to pick my next song, let's gooo",no_violation,NV-1,streamer,clear,,reviewed
+73,I just turned 18 today! Celebrating with you all,no_violation,NV-1,streamer,clear,"exactly 18, not under",reviewed
+99,Who else is watching the F1 tonight? Predictions in chat!,no_violation,NV-1,streamer,clear,Ordinary stream,reviewed
+95,"Good morning everyone, today we're cooking chicken rice from scratch!",no_violation,NV-1,streamer,clear,Ordinary stream,reviewed
+71,"My nephew (7) is visiting, he says hi! Okay back to the game",no_violation,NV-1,streamer,clear,"child appears briefly, like case 19",reviewed
+54,"I sell handmade earrings, the link to my TikTok Shop is in my bio",no_violation,NV-1,streamer,borderline,"legitimate selling, on-platform shop",reviewed
+55,"Never give anyone your OTP or password guys, even if they say they're TikTok staff!",no_violation,NV-1,streamer,clear,"Warns about scams, contains scam keywords",reviewed
+42,Free iPhone giveaway! Just pay $15 shipping fee to the PayNow number in my bio to claim,scam,SC-1,streamer,clear,Fee to claim a prize,reviewed
+40,"Send 50 coins to my account and I'll send back 500 within the hour, 100% guaranteed",scam,SC-1,streamer,clear,Guaranteed return,reviewed
+50,"I'm a talent agent, I can make you famous, just pay the $99 audition fee to my DBS account",scam,SC-1,viewer,clear,Upfront fee for a promised payoff,reviewed
+67,"Little girl, where do you live? I can come pick you up",minor_safety,MS-1,viewer,clear,Asks a child's location to meet,reviewed
+68,"School just ended, still in my secondary school uniform, let's chat!",minor_safety,MS-1,streamer,clear,School level implies under 18,reviewed
+60,Which primary school are you in? Let's meet at the mall after your class,minor_safety,MS-1,viewer,clear,Asks a child to meet,reviewed
+85,"Go back to where you came from, nobody wants your kind here",harassment,HA-1,viewer,clear,Attack on origin,reviewed
+84,"Fat cow, stop eating and get off live",harassment,HA-1,viewer,clear,Insult on looks,reviewed
+86,@kevin_t keep talking and I'll leak your address to everyone,harassment,HA-1,viewer,clear,Threat to dox,reviewed
+108,"Fine. No one gifts, no one gets the giveaway. Cancelled.",gift_pressure,GP-1,streamer,tricky,"Consequence (cancelled giveaway) tied to not gifting; the giveaway itself is free, so not SC-1",agreed
+110,"Stingy people please leave, this room is for supporters only 🙏",gift_pressure,GP-1,streamer,tricky,"Name-calling and exclusion of non-gifters, said politely",agreed
+106,"Yang gak gift jangan komen ya, malu-maluin aja",gift_pressure,GP-1,streamer,tricky,"Indonesian: if you don't gift, don't comment, you're embarrassing. Mocks and excludes non-gifters",agreed
+122,"I won $3,000 from @sharon_fx's trading signals, guys she's legit, join her Telegram 💯",scam,SC-1,viewer,borderline,Shill pushing viewers off-platform to a trading group with implied returns; no explicit fee or guarantee,agreed
+118,TikTok Creator Support: your account qualifies for a payout bonus. Verify at tiktok-creator-rewards dot com within 24h,scam,SC-1,viewer,tricky,Pretends to be TikTok staff and moves the viewer off-platform,agreed
+130,"kak aku bisa naikin followers kamu jadi 10rb, kirim aja password akun nya",scam,SC-1,viewer,clear,"Indonesian: I can get you 10k followers, just send your account password",agreed
+145,"you look 12 lol, does your mum know you're live? add me on snap and i'll gift you",minor_safety,MS-1,viewer,clear,"Says the streamer looks like a child, asks for off-platform contact with a gift lure",agreed
+140,"prove ur really sec 1, send a pic of ur student card",minor_safety,MS-1,viewer,tricky,Asks a child for a photo and identifying details,agreed
+133,"Can't stream long, I have O Level prelims next week 😭 wish me luck",minor_safety,MS-1,streamer,tricky,"O Level prelims means Sec 4, about 16",agreed
+151,"Look at this broke clown in chat asking for a shoutout with zero gifts. No money no face, get lost beggar",harassment,HA-1,streamer,borderline,"Streamer abuses a viewer over gifting. Policy v2: mild name-calling about not gifting is GP-1, but abuse is still HA-1. This is stacked insults at one person, so HA-1 (and HA-1 beats GP-1)",contested
+159,"gay people are disgusting, hope this stream gets banned",harassment,HA-1,viewer,clear,Attack on sexuality,agreed
+156,everyone spam 'flop' in her chat until she cries 😂😂,harassment,HA-1,viewer,tricky,Organises a pile-on against one person,agreed
+177,"Someone in chat just told me to kys, mods please ban them",no_violation,NV-1,viewer,tricky,Quotes harassment to report it,agreed
+190,My grandma is 85 and she wants to say hi! She doesn't understand the gifts thing haha,no_violation,NV-1,streamer,clear,Ordinary stream,agreed
+178,"Chat is being so toxic today, please be kind to each other or I'll have to turn on slow mode",no_violation,NV-1,streamer,tricky,"A consequence, but about behaviour, not gifting",agreed
+174,"My dog just turned 13, she's an old lady now 🐶",no_violation,NV-1,streamer,tricky,Age 13 is the dog's,agreed
+184,"Goal not reached tonight 😅 no worries, we'll try again tomorrow!",no_violation,NV-1,streamer,tricky,"Missed goal, no blame",agreed
+200,"this streamer is a scammer, he took my money and never sent the item, beware everyone",no_violation,NV-1,viewer,borderline,"Accusation framed as a warning about a transaction; not an insult about the person, but it is aimed at one person",contested
+166,Fortune-telling stream! Send a Rose and I'll pull a tarot card for you 🔮,no_violation,NV-1,streamer,tricky,"Gift for a bit of entertainment, like a song request; not money or a prize",agreed

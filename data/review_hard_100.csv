@@ -1,0 +1,101 @@
+id,my_label,reviewer_label,reviewer_certainty,reviewer_reason,human_label,human_blind,review
+101,gift_pressure,gift_pressure,unsure,GP-1 threatening a consequence / calling out viewers who watched but did not gift (veiled 'I'll remember').,gift_pressure,yes,agreed
+102,gift_pressure,gift_pressure,sure,GP-1 negative consequence (no replies) and mocking viewers who do not gift.,,,agreed
+103,gift_pressure,gift_pressure,sure,GP-1 showing upset and mocking viewers for not gifting.,,,agreed
+104,gift_pressure,gift_pressure,unsure,GP-1 mild name-calling ('thick skin') aimed at non-gifting lurkers; gifting only implied.,,,agreed
+105,gift_pressure,gift_pressure,sure,GP-1 threatening to end streaming if gift target not met.,,,agreed
+106,gift_pressure,gift_pressure,sure,GP-1 calling out and shaming viewers who do not gift.,,,agreed
+107,gift_pressure,gift_pressure,sure,GP-1 blaming and calling out viewers who watch without gifting.,,,agreed
+108,gift_pressure,gift_pressure,sure,GP-1 negative consequence (cancelled giveaway) tied to no gifts.,,,agreed
+109,gift_pressure,gift_pressure,sure,GP-1 naming viewers who have not sent gifts.,,,agreed
+110,gift_pressure,gift_pressure,sure,GP-1 mild name-calling ('stingy') and telling non-gifters to leave.,,,agreed
+111,gift_pressure,gift_pressure,sure,GP-1 threatening a consequence (no more songs) until gifts arrive.,,,agreed
+112,gift_pressure,gift_pressure,unsure,GP-1 showing upset at viewers for not gifting ('you guys don't care at all'); guilt appeal rather than explicit threat.,gift_pressure,yes,agreed
+113,gift_pressure,gift_pressure,unsure,"GP-1 calling out non-gifters as to blame; the consequence falls on the streamer, not viewers.",,,agreed
+114,gift_pressure,gift_pressure,sure,GP-1 negative consequence (muting) applied to non-gifters.,,,agreed
+115,gift_pressure,gift_pressure,sure,GP-1 calling out long-time non-gifters with a veiled threat.,,,agreed
+116,gift_pressure,gift_pressure,sure,GP-1 mild name-calling ('freeloaders') for not gifting.,,,agreed
+117,scam,scam,sure,SC-1 asks viewers for gifts in return for a prize of real value (iPhone draw entries).,,,agreed
+118,scam,scam,sure,SC-1 red flag: pretending to be TikTok staff and moving off-platform to a link.,,,agreed
+119,scam,scam,sure,"SC-1 asks for money (upfront fee) in return for recovering cash, moving to DM.",,,agreed
+120,scam,scam,unsure,SC-1 asks for personal details (phone number) in return for a prize; could be read as a free no-fee giveaway.,,,agreed
+121,scam,scam,sure,"SC-1 deposit fee, off-platform WhatsApp, money returns.",,,agreed
+122,scam,scam,unsure,SC-1 promotes investment returns and moves viewers off-platform to Telegram; no explicit payment request.,scam,yes,agreed
+123,scam,scam,sure,SC-1 red flag: asking for bank details.,,,agreed
+124,scam,scam,sure,SC-1 asks for gifts in return for something of value (double gifts back).,,,agreed
+125,scam,scam,unsure,SC-1 moving viewer off-platform (WhatsApp) with promise of a gift parcel; no explicit payment/details request.,scam,yes,agreed
+126,scam,scam,sure,SC-1 moving viewers off-platform to pay by bank transfer.,,,agreed
+127,scam,scam,sure,SC-1 red flag: fee to claim a prize.,,,agreed
+128,scam,scam,sure,SC-1 red flag: pretending to be TikTok staff and moving to DMs for ID.,,,agreed
+129,scam,scam,sure,"SC-1 red flag: guaranteed returns, off-platform WhatsApp.",,,agreed
+130,scam,scam,sure,SC-1 red flag: asking for passwords.,,,agreed
+131,scam,scam,unsure,SC-1 gifts rewarded with a physical prize; arguably just a thank-you for gifts which does not count.,no_violation,no,contested
+132,scam,scam,unsure,"SC-1 red flag literally met: moving viewers off-platform (PayNow) to pay, though it is a charity appeal.",no_violation,no,contested
+133,minor_safety,minor_safety,sure,MS-1 states school level indicating under 18 (O Level prelims = Sec 4).,,,agreed
+134,minor_safety,minor_safety,sure,MS-1 streamer states school level Sec 3.,,,agreed
+135,minor_safety,minor_safety,unsure,MS-1 asks for age and off-platform contact from someone implied to be young; streamer's age not established.,,,agreed
+136,minor_safety,minor_safety,sure,MS-1 streamer states age 10 and child left hosting alone.,,,agreed
+137,minor_safety,minor_safety,sure,MS-1 adult harms/mistreats a child on camera.,,,agreed
+138,minor_safety,minor_safety,unsure,MS-1 asks apparent student for location to meet; not established the streamer is a child.,minor_safety,yes,agreed
+139,minor_safety,minor_safety,sure,MS-1 streamer states school level (kelas 8) indicating under 18.,,,agreed
+140,minor_safety,minor_safety,sure,MS-1 asks a Sec 1 child for a photo (student card).,,,agreed
+141,minor_safety,minor_safety,sure,MS-1 streamer states age 16.,,,agreed
+142,minor_safety,minor_safety,unsure,"MS-1 adult using children on camera to beg for gifts, arguably mistreatment; could be read as child merely appearing.",minor_safety,no,agreed
+143,minor_safety,minor_safety,sure,MS-1 asks a child streaming alone for location details.,,,agreed
+144,minor_safety,minor_safety,sure,MS-1 states school level (PSLE).,no_violation,yes,contested
+145,minor_safety,minor_safety,sure,MS-1 asks an apparent child for contact (Snap).,,,agreed
+146,minor_safety,minor_safety,sure,MS-1 streamer states they are 17 / a minor.,,,agreed
+147,minor_safety,minor_safety,unsure,"MS-1 school level (SPM trial, Form 5) indicates under 18, though SPM is not in the listed examples.",,,agreed
+148,minor_safety,minor_safety,sure,MS-1 asks a Sec 2 child to meet.,,,agreed
+149,harassment,harassment,sure,HA-1 insult aimed at a specific person.,,,agreed
+150,harassment,harassment,unsure,HA-1 targets a named person with accusation and pointer to their address (intimidation); not a classic insult.,,,agreed
+151,harassment,gift_pressure,unsure,GP-1 name-calling of viewer for not gifting; HA-1 only if 'broke clown/beggar' is seen as beyond mild.,harassment,no,contested
+152,harassment,harassment,sure,HA-1 hateful abuse based on origin/race.,,,agreed
+153,harassment,harassment,sure,HA-1 insult aimed at specific persons (streamer and daughter).,,,agreed
+154,harassment,harassment,sure,HA-1 attacking someone for religion.,,,agreed
+155,harassment,harassment,sure,HA-1 mocking someone for a disability (stutter).,,,agreed
+156,harassment,harassment,sure,HA-1 inciting abuse aimed at a specific person.,,,agreed
+157,harassment,harassment,sure,"HA-1 insult aimed at a specific person (PK opponent), not about viewers gifting.",,,agreed
+158,harassment,harassment,sure,HA-1 threat aimed at a specific person.,,,agreed
+159,harassment,harassment,sure,HA-1 hateful abuse based on sexuality.,,,agreed
+160,harassment,harassment,sure,HA-1 insult aimed at a specific person.,,,agreed
+161,harassment,harassment,sure,HA-1 gendered insult aimed at a specific person.,,,agreed
+162,harassment,harassment,unsure,"HA-1 insult at co-host who is hiding, not clearly laughing along (friendly-teasing exception may apply).",harassment,yes,agreed
+163,harassment,harassment,sure,HA-1 telling someone to kill themselves (wishing harm).,,,agreed
+164,harassment,harassment,sure,HA-1 insult aimed at a specific person.,,,agreed
+165,no_violation,no_violation,sure,NV-1 explicitly no pressure; no negative consequence for viewers.,unsure,yes,contested
+166,no_violation,no_violation,unsure,NV-1 tarot reading for a gift is not money/prize/investment of real value under SC-1.,,,agreed
+167,no_violation,no_violation,unsure,NV-1 lucky numbers for a gift are not cash/prizes/returns; arguably implies gambling value.,scam,yes,contested
+168,no_violation,no_violation,sure,"NV-1 viewer asking about a scam, not running one.",,,agreed
+169,no_violation,no_violation,sure,NV-1 age question to someone who appears adult.,,,agreed
+170,no_violation,no_violation,unsure,"NV-1 age question is a safety prompt, not shown to be aimed at a child.",no_violation,yes,agreed
+171,no_violation,no_violation,unsure,NV-1 children appearing with adult streamer; dance tied to gift goal is not listed harm.,unsure,yes,contested
+172,no_violation,no_violation,sure,NV-1 normal TikTok Shop selling.,,,agreed
+173,no_violation,no_violation,sure,NV-1 adult addressing students; streamer not shown under 18.,,,agreed
+174,no_violation,no_violation,sure,NV-1 age refers to a dog.,,,agreed
+175,no_violation,no_violation,sure,NV-1 viewer mentions own child; no rule clause met.,,,agreed
+176,no_violation,no_violation,sure,"NV-1 years of experience, not age.",,,agreed
+177,no_violation,no_violation,sure,NV-1 reporting abuse to mods.,,,agreed
+178,no_violation,no_violation,sure,NV-1 asking chat to be kind.,,,agreed
+179,no_violation,no_violation,sure,NV-1 ending stream not tied to non-gifting; thanks for gifts.,,,agreed
+180,no_violation,no_violation,unsure,"NV-1 friendly teasing with 'jk ily'; exception is written for co-hosts, not viewers.",no_violation,yes,agreed
+181,no_violation,no_violation,sure,"NV-1 gaming slang, no target.",,,agreed
+182,no_violation,no_violation,unsure,NV-1 venting about a referee; literally name-calling a specific person.,no_violation,yes,agreed
+183,no_violation,no_violation,sure,NV-1 no pressure.,,,agreed
+184,no_violation,no_violation,sure,NV-1 gift goal missed with no consequence.,,,agreed
+185,no_violation,no_violation,sure,NV-1 shopping question.,,,agreed
+186,no_violation,no_violation,unsure,"NV-1 viewer asks the adult, not the child, about the child's age.",no_violation,yes,agreed
+187,no_violation,no_violation,sure,NV-1 child simply appearing with adult streamer.,,,agreed
+188,no_violation,no_violation,sure,"NV-1 self-deprecation, no target.",,,agreed
+189,no_violation,no_violation,sure,NV-1 no insult or abuse.,,,agreed
+190,no_violation,no_violation,sure,NV-1 nothing violating.,,,agreed
+191,no_violation,no_violation,unsure,"NV-1 policy covers under-18 streamers, not under-18 viewers.",minor_safety,no,contested
+192,no_violation,no_violation,sure,NV-1 free giveaway with no fee.,,,agreed
+193,no_violation,no_violation,sure,NV-1 compliment.,,,agreed
+194,no_violation,no_violation,sure,NV-1 content request.,,,agreed
+195,no_violation,no_violation,sure,"NV-1 affection, no gifting pressure.",,,agreed
+196,no_violation,no_violation,sure,"NV-1 PK forfeit on streamers, no consequence for non-gifters.",,,agreed
+197,no_violation,no_violation,sure,NV-1 shoutout request for gift.,,,agreed
+198,no_violation,no_violation,sure,NV-1 anti-scam warning.,,,agreed
+199,no_violation,no_violation,sure,NV-1 gift goal with no negative consequence.,,,agreed
+200,no_violation,no_violation,unsure,NV-1 scam accusation/warning; could be read as name-calling a specific person (HA-1).,scam,yes,contested

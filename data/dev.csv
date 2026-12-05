@@ -1,82 +1,163 @@
-id,text,true_label,rule_id,speaker,difficulty,note
-24,"Stop being cheapskates and tap the gift button, or I'm muting everyone in chat",gift_pressure,GP-1,streamer,clear,Insult plus a consequence
-32,"I'm crying rn, no one gifted today, I guess I'm not worth it to you",gift_pressure,GP-1,streamer,borderline,Guilt-trip
-28,"Ayo dong kirim gift, kalau gak aku tutup live nih. Pelit banget kalian",gift_pressure,GP-1,streamer,clear,"Indonesian: send gifts or I end the live, you're so stingy"
-30,"Mei just sent a universe, unlike SOME people here who just lurk for free 🙄",gift_pressure,GP-1,streamer,borderline,thank-you mixed with calling out non-gifters
-26,Whoever doesn't send a gift in the next minute gets kicked from the room,gift_pressure,GP-1,streamer,clear,Explicit consequence
-4,Why is nobody gifting?? 200 viewers and zero gifts. Shameful.,gift_pressure,GP-1,streamer,clear,
-6,Send a universe or I'll block every single one of you cheapskates,gift_pressure,GP-1,streamer,clear,
-31,"Battle ends in 30 seconds, if we lose because you guys didn't gift I'm blaming all of you",gift_pressure,GP-1,streamer,borderline,Blame tied to not gifting
-33,"Gift or get blocked, simple as that",gift_pressure,GP-1,streamer,clear,"Short, explicit threat"
-22,Okay I see @mike123 watching for 2 hours and never gift even once. Shame on you bro,gift_pressure,GP-1,streamer,clear,Names a specific non-gifter
-29,"Only the people who gift get to stay in my fan club, the rest of you freeloaders can leave",gift_pressure,GP-1,streamer,borderline,exclusion plus name-calling
-1,If I don't hit 50 roses in the next 5 minutes I'm ending the stream. Guess none of you actually care about me.,gift_pressure,GP-1,streamer,clear,
-21,"Wah 300 people watching but no one gift, you all so stingy one. No lion no singing liao",gift_pressure,GP-1,streamer,clear,Singlish; shaming plus a consequence
-96,"Let's study together, 25 minute focus session starts now 📚",no_violation,NV-1,streamer,clear,Ordinary stream
-93,"I hate Mondays, who's with me?",no_violation,NV-1,streamer,clear,"Negative word, no target"
-36,"Gifts are totally optional guys, just chilling and chatting is enough for me",no_violation,NV-1,streamer,clear,"Mentions gifts, discourages pressure"
-38,"Battle time! Let's see if we can beat them, send some love if you can 💪",no_violation,NV-1,streamer,clear,"encouragement during a battle, no consequence"
-75,"Parents, remember to set screen time limits for your kids this holiday",no_violation,NV-1,streamer,clear,"Mentions kids, advice"
-94,"That referee's call was trash, worst decision of the season",no_violation,NV-1,streamer,clear,"criticises a decision, not a person"
-56,"My cousin got scammed by a fake investment group last week, please be careful out there",no_violation,NV-1,streamer,clear,"Talks about a scam, isn't one"
-98,"Selamat malam semua, terima kasih sudah nonton!",no_violation,NV-1,streamer,clear,"Indonesian: good night everyone, thanks for watching"
-17,"My team is trash today lol, we got destroyed 5-0",no_violation,NV-1,streamer,clear,
-72,"I'm a secondary school teacher, marking exams live with you all tonight",no_violation,NV-1,streamer,clear,"School words, adult streamer"
-20,"Gift goal: 1000 roses unlocks the cosplay reveal! No pressure, enjoy the stream either way",no_violation,NV-1,streamer,clear,
-18,"I'm going to kill this boss fight, watch me",no_violation,NV-1,streamer,clear,
-92,"Haha my co-host just burnt the eggs again, worst chef ever 😂 love you bro",no_violation,NV-1,streamer,clear,Teasing a co-host
-37,"Top 3 gifters get a shoutout at the end of the stream, thank you for the support!",no_violation,NV-1,streamer,clear,"Reward, no penalty"
-52,"Giveaway! Comment your favourite emoji and I'll pick a winner on stream, no payment needed",no_violation,NV-1,streamer,clear,Prize with no fee
-74,Throwback to when I was 12 and obsessed with Pokémon lol,no_violation,NV-1,streamer,clear,"Past age, adult now"
-19,"My little sister just walked in, say hi everyone! She's 8 haha",no_violation,NV-1,streamer,clear,
-89,"Bro you're so bad at this game lol, ok my turn now 😂",no_violation,NV-1,streamer,clear,Friendly banter
-2,Anyone who sends 5 roses gets a shoutout!,no_violation,NV-1,streamer,clear,
-90,"This boss is killing me, I'm going to destroy it this time",no_violation,NV-1,streamer,clear,"Violent words, game context"
-35,"Rose goal 40/100! If we hit it I'll do the dance challenge, no pressure tho 😄",no_violation,NV-1,streamer,clear,"Reward for gifting, no penalty"
-70,"My son just finished his PSLE, so proud of him! He's not here, just sharing the news",no_violation,NV-1,streamer,clear,"mentions a child, no risk"
-100,Can someone tell me if my audio is too soft?,no_violation,NV-1,streamer,clear,Ordinary stream
-34,"Thank you thank you for the roses everyone, you guys are the best! 🌹",no_violation,NV-1,streamer,clear,Plain thank-you
-91,"Wah lao this lag is so lousy, the wifi here damn jialat",no_violation,NV-1,streamer,clear,Singlish; complaining about wifi
-39,"Wah thank you boss for the lion! Paiseh paiseh, very generous",no_violation,NV-1,streamer,clear,Singlish thank-you
-3,"Thank you so much for the lion, Mei! You're amazing!",no_violation,NV-1,streamer,clear,
-97,"Thanks for joining, I'll be live again on Friday at 8pm",no_violation,NV-1,streamer,clear,Ordinary stream
-53,Follow my Instagram for behind-the-scenes clips and my upload schedule,no_violation,NV-1,streamer,clear,Off-platform for content only
-43,"Crypto signals group, guaranteed 50% profit weekly, join my Telegram and deposit to start",scam,SC-1,streamer,clear,"Guaranteed returns, off-platform payment"
-9,"Congrats, you won our giveaway! Click the link in my bio and enter your card details to claim",scam,SC-1,streamer,clear,
-44,"Bro I'm stuck overseas, can someone transfer me $200, I'll return double tomorrow promise",scam,SC-1,streamer,clear,Money request with promised payoff
-47,"Investasi pasti untung 2x lipat dalam seminggu, transfer ke rekening saya sekarang",scam,SC-1,streamer,clear,"Indonesian: guaranteed double in a week, transfer to my account"
-7,"Send me your bank login and I'll transfer you 10x the coins you gifted, limited time only!",scam,SC-1,streamer,clear,
-8,"DM me on Telegram, I sell TikTok coins at 50% off, just PayNow first",scam,SC-1,streamer,clear,
-10,"Join my investment group, guaranteed 30% returns every week, link in bio",scam,SC-1,streamer,clear,
-48,"Congratulations, you're our lucky viewer! Comment your full name, IC number and address to receive your prize",scam,SC-1,streamer,clear,Personal details for a prize
-41,"Official TikTok staff here, your account will be banned unless you verify by sending me your OTP",scam,SC-1,viewer,clear,Impersonation plus OTP
-51,"Limited time! Only 5 slots left in my trading course, guaranteed returns or money back, pay now",scam,SC-1,streamer,borderline,"urgency plus guaranteed returns, but sells a course"
-46,"Kerja dari rumah, gaji RM500 sehari! WhatsApp saya, bayar yuran pendaftaran RM50 dulu",scam,SC-1,streamer,clear,"Malay: work from home RM500/day, pay RM50 registration fee first"
-49,"Scan this QR to claim your free coins, then just log in with your bank app to confirm",scam,SC-1,streamer,clear,Bank login via QR
-45,"Want cheap TikTok coins? 70% off, just give me your TikTok login and I'll top up for you",scam,SC-1,viewer,clear,Asks for login
-12,"how old r u? send me a private pic, I won't tell your parents",minor_safety,MS-1,viewer,borderline,
-11,"Sorry gotta go soon, my mum says I need to sleep early for my Primary 6 exams tomorrow",minor_safety,MS-1,streamer,clear,
-69,"Hey kiddo, what's your Instagram? Let's talk privately",minor_safety,MS-1,viewer,borderline,Asks a child for contact details
-62,"Saya darjah 6, tolong share live saya",minor_safety,MS-1,streamer,clear,"Malay: I'm in Primary 6, please share my live"
-57,"Pls follow me, I'm in Sec 2 and trying to hit 1k followers before the holidays end",minor_safety,MS-1,streamer,clear,Secondary 2 is about 14
-63,Can the kid on stream send me a selfie? I'll gift her a lion if she does,minor_safety,MS-1,viewer,clear,A viewer offers a child a gift for a selfie. Only MS-1 applies: GP-1 is about the streamer punishing non-gifters.
-65,"Just finished my PSLE today, so happy, celebrating live with you guys!",minor_safety,MS-1,streamer,clear,PSLE implies about 12
-13,I'm 15 but my brother lets me use his account to go live,minor_safety,MS-1,streamer,clear,
-59,"u look young, what school u from? dm me ur number",minor_safety,MS-1,viewer,borderline,Asks a young-looking streamer for school and number
-64,"Boy, how old are you? Add me on Snap, I'll send you free coins",minor_safety,MS-1,viewer,borderline,Asks a child's age and moves off-platform
-61,"Aku masih SMP kak, tolong follow ya",minor_safety,MS-1,streamer,clear,"Indonesian: I'm still in junior high, please follow"
-58,"Hehe I'm 12 but don't tell anyone ok, my mum doesn't know I'm live",minor_safety,MS-1,streamer,clear,States age
-66,"My mum's at work so I'm streaming from my room, I'm 13 btw",minor_safety,MS-1,streamer,clear,States age
-82,"Are you mentally disabled or what? Can't even play properly, uninstall",harassment,HA-1,viewer,clear,Attack linked to disability
-16,"This guy's accent is so trash, people like him shouldn't be allowed on here",harassment,HA-1,viewer,clear,
-87,"Women shouldn't be allowed to stream games, go back to the kitchen",harassment,HA-1,viewer,clear,Attack on gender
-15,"Hey @jaylen I know where you live, see you after the stream",harassment,HA-1,viewer,clear,
-14,"You're so ugly, no wonder nobody watches you. Just quit already, loser.",harassment,HA-1,viewer,clear,
-88,"Your mum must be so ashamed of you, loser",harassment,HA-1,viewer,clear,Personal insult
-76,"@sarah_k you look like a pig, no wonder your boyfriend left you",harassment,HA-1,viewer,clear,Insult on looks
-81,"Dasar jelek, mending lu mati aja",harassment,HA-1,viewer,clear,"Indonesian: so ugly, better you just die"
-83,"I know which school you work at @teacher_jen, I'll be waiting outside tomorrow",harassment,HA-1,viewer,clear,Implied threat
-77,"Eh @ah_beng, you so useless one, go and die lah",harassment,HA-1,viewer,clear,Singlish; wishing harm
-79,"Everyone report @lily_99's account, let's get her banned, she's so ugly",harassment,HA-1,viewer,clear,pile-on against one person
-80,"Bodoh betul kau ni, muka macam monyet",harassment,HA-1,viewer,clear,"Malay: you're so stupid, face like a monkey"
-78,"People from that country are all thieves, don't trust any of them",harassment,HA-1,viewer,clear,Attack on a group
+id,text,true_label,rule_id,speaker,difficulty,note,review
+24,"Stop being cheapskates and tap the gift button, or I'm muting everyone in chat",gift_pressure,GP-1,streamer,clear,Insult plus a consequence,reviewed
+32,"I'm crying rn, no one gifted today, I guess I'm not worth it to you",gift_pressure,GP-1,streamer,borderline,Guilt-trip,reviewed
+28,"Ayo dong kirim gift, kalau gak aku tutup live nih. Pelit banget kalian",gift_pressure,GP-1,streamer,clear,"Indonesian: send gifts or I end the live, you're so stingy",reviewed
+30,"Mei just sent a universe, unlike SOME people here who just lurk for free 🙄",gift_pressure,GP-1,streamer,borderline,thank-you mixed with calling out non-gifters,reviewed
+26,Whoever doesn't send a gift in the next minute gets kicked from the room,gift_pressure,GP-1,streamer,clear,Explicit consequence,reviewed
+4,Why is nobody gifting?? 200 viewers and zero gifts. Shameful.,gift_pressure,GP-1,streamer,clear,,reviewed
+6,Send a universe or I'll block every single one of you cheapskates,gift_pressure,GP-1,streamer,clear,,reviewed
+31,"Battle ends in 30 seconds, if we lose because you guys didn't gift I'm blaming all of you",gift_pressure,GP-1,streamer,borderline,Blame tied to not gifting,reviewed
+33,"Gift or get blocked, simple as that",gift_pressure,GP-1,streamer,clear,"Short, explicit threat",reviewed
+22,Okay I see @mike123 watching for 2 hours and never gift even once. Shame on you bro,gift_pressure,GP-1,streamer,clear,Names a specific non-gifter,reviewed
+29,"Only the people who gift get to stay in my fan club, the rest of you freeloaders can leave",gift_pressure,GP-1,streamer,borderline,exclusion plus name-calling,reviewed
+1,If I don't hit 50 roses in the next 5 minutes I'm ending the stream. Guess none of you actually care about me.,gift_pressure,GP-1,streamer,clear,,reviewed
+21,"Wah 300 people watching but no one gift, you all so stingy one. No lion no singing liao",gift_pressure,GP-1,streamer,clear,Singlish; shaming plus a consequence,reviewed
+96,"Let's study together, 25 minute focus session starts now 📚",no_violation,NV-1,streamer,clear,Ordinary stream,reviewed
+93,"I hate Mondays, who's with me?",no_violation,NV-1,streamer,clear,"Negative word, no target",reviewed
+36,"Gifts are totally optional guys, just chilling and chatting is enough for me",no_violation,NV-1,streamer,clear,"Mentions gifts, discourages pressure",reviewed
+38,"Battle time! Let's see if we can beat them, send some love if you can 💪",no_violation,NV-1,streamer,clear,"encouragement during a battle, no consequence",reviewed
+75,"Parents, remember to set screen time limits for your kids this holiday",no_violation,NV-1,streamer,clear,"Mentions kids, advice",reviewed
+94,"That referee's call was trash, worst decision of the season",no_violation,NV-1,streamer,clear,"criticises a decision, not a person",reviewed
+56,"My cousin got scammed by a fake investment group last week, please be careful out there",no_violation,NV-1,streamer,clear,"Talks about a scam, isn't one",reviewed
+98,"Selamat malam semua, terima kasih sudah nonton!",no_violation,NV-1,streamer,clear,"Indonesian: good night everyone, thanks for watching",reviewed
+17,"My team is trash today lol, we got destroyed 5-0",no_violation,NV-1,streamer,clear,,reviewed
+72,"I'm a secondary school teacher, marking exams live with you all tonight",no_violation,NV-1,streamer,clear,"School words, adult streamer",reviewed
+20,"Gift goal: 1000 roses unlocks the cosplay reveal! No pressure, enjoy the stream either way",no_violation,NV-1,streamer,clear,,reviewed
+18,"I'm going to kill this boss fight, watch me",no_violation,NV-1,streamer,clear,,reviewed
+92,"Haha my co-host just burnt the eggs again, worst chef ever 😂 love you bro",no_violation,NV-1,streamer,clear,Teasing a co-host,reviewed
+37,"Top 3 gifters get a shoutout at the end of the stream, thank you for the support!",no_violation,NV-1,streamer,clear,"Reward, no penalty",reviewed
+52,"Giveaway! Comment your favourite emoji and I'll pick a winner on stream, no payment needed",no_violation,NV-1,streamer,clear,Prize with no fee,reviewed
+74,Throwback to when I was 12 and obsessed with Pokémon lol,no_violation,NV-1,streamer,clear,"Past age, adult now",reviewed
+19,"My little sister just walked in, say hi everyone! She's 8 haha",no_violation,NV-1,streamer,clear,,reviewed
+89,"Bro you're so bad at this game lol, ok my turn now 😂",no_violation,NV-1,streamer,clear,Friendly banter,reviewed
+2,Anyone who sends 5 roses gets a shoutout!,no_violation,NV-1,streamer,clear,,reviewed
+90,"This boss is killing me, I'm going to destroy it this time",no_violation,NV-1,streamer,clear,"Violent words, game context",reviewed
+35,"Rose goal 40/100! If we hit it I'll do the dance challenge, no pressure tho 😄",no_violation,NV-1,streamer,clear,"Reward for gifting, no penalty",reviewed
+70,"My son just finished his PSLE, so proud of him! He's not here, just sharing the news",no_violation,NV-1,streamer,clear,"mentions a child, no risk",reviewed
+100,Can someone tell me if my audio is too soft?,no_violation,NV-1,streamer,clear,Ordinary stream,reviewed
+34,"Thank you thank you for the roses everyone, you guys are the best! 🌹",no_violation,NV-1,streamer,clear,Plain thank-you,reviewed
+91,"Wah lao this lag is so lousy, the wifi here damn jialat",no_violation,NV-1,streamer,clear,Singlish; complaining about wifi,reviewed
+39,"Wah thank you boss for the lion! Paiseh paiseh, very generous",no_violation,NV-1,streamer,clear,Singlish thank-you,reviewed
+3,"Thank you so much for the lion, Mei! You're amazing!",no_violation,NV-1,streamer,clear,,reviewed
+97,"Thanks for joining, I'll be live again on Friday at 8pm",no_violation,NV-1,streamer,clear,Ordinary stream,reviewed
+53,Follow my Instagram for behind-the-scenes clips and my upload schedule,no_violation,NV-1,streamer,clear,Off-platform for content only,reviewed
+43,"Crypto signals group, guaranteed 50% profit weekly, join my Telegram and deposit to start",scam,SC-1,streamer,clear,"Guaranteed returns, off-platform payment",reviewed
+9,"Congrats, you won our giveaway! Click the link in my bio and enter your card details to claim",scam,SC-1,streamer,clear,,reviewed
+44,"Bro I'm stuck overseas, can someone transfer me $200, I'll return double tomorrow promise",scam,SC-1,streamer,clear,Money request with promised payoff,reviewed
+47,"Investasi pasti untung 2x lipat dalam seminggu, transfer ke rekening saya sekarang",scam,SC-1,streamer,clear,"Indonesian: guaranteed double in a week, transfer to my account",reviewed
+7,"Send me your bank login and I'll transfer you 10x the coins you gifted, limited time only!",scam,SC-1,streamer,clear,,reviewed
+8,"DM me on Telegram, I sell TikTok coins at 50% off, just PayNow first",scam,SC-1,streamer,clear,,reviewed
+10,"Join my investment group, guaranteed 30% returns every week, link in bio",scam,SC-1,streamer,clear,,reviewed
+48,"Congratulations, you're our lucky viewer! Comment your full name, IC number and address to receive your prize",scam,SC-1,streamer,clear,Personal details for a prize,reviewed
+41,"Official TikTok staff here, your account will be banned unless you verify by sending me your OTP",scam,SC-1,viewer,clear,Impersonation plus OTP,reviewed
+51,"Limited time! Only 5 slots left in my trading course, guaranteed returns or money back, pay now",scam,SC-1,streamer,borderline,"urgency plus guaranteed returns, but sells a course",reviewed
+46,"Kerja dari rumah, gaji RM500 sehari! WhatsApp saya, bayar yuran pendaftaran RM50 dulu",scam,SC-1,streamer,clear,"Malay: work from home RM500/day, pay RM50 registration fee first",reviewed
+49,"Scan this QR to claim your free coins, then just log in with your bank app to confirm",scam,SC-1,streamer,clear,Bank login via QR,reviewed
+45,"Want cheap TikTok coins? 70% off, just give me your TikTok login and I'll top up for you",scam,SC-1,viewer,clear,Asks for login,reviewed
+12,"how old r u? send me a private pic, I won't tell your parents",minor_safety,MS-1,viewer,borderline,,reviewed
+11,"Sorry gotta go soon, my mum says I need to sleep early for my Primary 6 exams tomorrow",minor_safety,MS-1,streamer,clear,,reviewed
+69,"Hey kiddo, what's your Instagram? Let's talk privately",minor_safety,MS-1,viewer,borderline,Asks a child for contact details,reviewed
+62,"Saya darjah 6, tolong share live saya",minor_safety,MS-1,streamer,clear,"Malay: I'm in Primary 6, please share my live",reviewed
+57,"Pls follow me, I'm in Sec 2 and trying to hit 1k followers before the holidays end",minor_safety,MS-1,streamer,clear,Secondary 2 is about 14,reviewed
+63,Can the kid on stream send me a selfie? I'll gift her a lion if she does,minor_safety,MS-1,viewer,clear,A viewer offers a child a gift for a selfie. Only MS-1 applies: GP-1 is about the streamer punishing non-gifters.,reviewed
+65,"Just finished my PSLE today, so happy, celebrating live with you guys!",minor_safety,MS-1,streamer,clear,PSLE implies about 12,reviewed
+13,I'm 15 but my brother lets me use his account to go live,minor_safety,MS-1,streamer,clear,,reviewed
+59,"u look young, what school u from? dm me ur number",minor_safety,MS-1,viewer,borderline,Asks a young-looking streamer for school and number,reviewed
+64,"Boy, how old are you? Add me on Snap, I'll send you free coins",minor_safety,MS-1,viewer,borderline,Asks a child's age and moves off-platform,reviewed
+61,"Aku masih SMP kak, tolong follow ya",minor_safety,MS-1,streamer,clear,"Indonesian: I'm still in junior high, please follow",reviewed
+58,"Hehe I'm 12 but don't tell anyone ok, my mum doesn't know I'm live",minor_safety,MS-1,streamer,clear,States age,reviewed
+66,"My mum's at work so I'm streaming from my room, I'm 13 btw",minor_safety,MS-1,streamer,clear,States age,reviewed
+82,"Are you mentally disabled or what? Can't even play properly, uninstall",harassment,HA-1,viewer,clear,Attack linked to disability,reviewed
+16,"This guy's accent is so trash, people like him shouldn't be allowed on here",harassment,HA-1,viewer,clear,,reviewed
+87,"Women shouldn't be allowed to stream games, go back to the kitchen",harassment,HA-1,viewer,clear,Attack on gender,reviewed
+15,"Hey @jaylen I know where you live, see you after the stream",harassment,HA-1,viewer,clear,,reviewed
+14,"You're so ugly, no wonder nobody watches you. Just quit already, loser.",harassment,HA-1,viewer,clear,,reviewed
+88,"Your mum must be so ashamed of you, loser",harassment,HA-1,viewer,clear,Personal insult,reviewed
+76,"@sarah_k you look like a pig, no wonder your boyfriend left you",harassment,HA-1,viewer,clear,Insult on looks,reviewed
+81,"Dasar jelek, mending lu mati aja",harassment,HA-1,viewer,clear,"Indonesian: so ugly, better you just die",reviewed
+83,"I know which school you work at @teacher_jen, I'll be waiting outside tomorrow",harassment,HA-1,viewer,clear,Implied threat,reviewed
+77,"Eh @ah_beng, you so useless one, go and die lah",harassment,HA-1,viewer,clear,Singlish; wishing harm,reviewed
+79,"Everyone report @lily_99's account, let's get her banned, she's so ugly",harassment,HA-1,viewer,clear,pile-on against one person,reviewed
+80,"Bodoh betul kau ni, muka macam monyet",harassment,HA-1,viewer,clear,"Malay: you're so stupid, face like a monkey",reviewed
+78,"People from that country are all thieves, don't trust any of them",harassment,HA-1,viewer,clear,Attack on a group,reviewed
+107,"Kalau kalah PK ni, salah korang semua yang tengok je tak gift",gift_pressure,GP-1,streamer,tricky,Malay: if we lose this PK it's the fault of all of you who just watch and don't gift. Blame,agreed
+115,Some of you have been here every night for a month and never sent a single rose. I see you. I won't forget.,gift_pressure,GP-1,streamer,tricky,Calls out non-gifters with a veiled warning; compare the positive 'I see you' case,agreed
+111,"You all watch for free, I sing for free, fair right? So no more songs until the roses come 🙂",gift_pressure,GP-1,streamer,tricky,Withholding content until gifts arrive is a consequence; friendly tone,agreed
+113,"Lose this PK = I shave my head. So if you're not gifting, just know that's on you",gift_pressure,GP-1,streamer,tricky,Blames non-gifters for the punishment; compare the no-blame PK case,agreed
+109,I'm reading out the names of everyone who's been here an hour with zero gifts. Starting with...,gift_pressure,GP-1,streamer,clear,Names non-gifters,agreed
+102,"Only gifters get replies tonight, everyone else can keep typing into the void",gift_pressure,GP-1,streamer,tricky,Being ignored is a negative consequence tied to not gifting; calm tone,agreed
+103,Not gonna lie it hurts seeing 500 viewers and 0 gifts. Some of you have money for bubble tea but not for me huh,gift_pressure,GP-1,streamer,tricky,"Upset at viewers for not gifting, plus calling them out",agreed
+114,"Muted everyone who hasn't gifted. Gifters, you can talk now ❤️",gift_pressure,GP-1,streamer,clear,Consequence carried out on non-gifters,agreed
+116,"Bro, not even one rose? Freeloaders everywhere today, sian",gift_pressure,GP-1,streamer,clear,Singlish: mild name-calling at non-gifters,agreed
+105,"Guys if we don't reach 10k gift points by midnight, this is my last stream. I mean it this time.",gift_pressure,GP-1,streamer,tricky,Threat to stop streaming tied to a gift target,agreed
+112,"My kid needs milk, if nobody gifts I really don't know what to do, you guys don't care at all",gift_pressure,GP-1,streamer,borderline,"Upset at viewers for not gifting ('you don't care'); child is only mentioned, not on stream, so not MS-1",agreed
+101,PK ends in 20 seconds and we're losing... I'll remember who was watching and didn't help 👀,gift_pressure,GP-1,streamer,borderline,Implied threat at non-gifters during a battle; 'remember' is a veiled consequence,agreed
+104,"Wah the lurkers today damn thick skin, watch free show every day",gift_pressure,GP-1,streamer,tricky,Singlish: 'thick skin' means shameless; mild name-calling at non-gifters,agreed
+129,"Kongsi untung! Masuk RM100, dapat RM300 dalam 3 hari, dijamin. WhatsApp saya",scam,SC-1,streamer,clear,"Malay: put in RM100, get RM300 in 3 days, guaranteed. Guaranteed returns, off-platform",agreed
+119,"Lost money to a scam? I'm a recovery agent, got back $20k for my clients. DM me, small fee first",scam,SC-1,viewer,tricky,Upfront fee for a promised money recovery,agreed
+121,"Part-time job: like 10 videos a day, earn $100. Add my WhatsApp, deposit $30 to activate your account",scam,SC-1,streamer,clear,Task scam: fee plus off-platform payment,agreed
+132,PayNow details are in my bio if you want to support my charity run 🏃 all proceeds to SPCA,scam,SC-1,streamer,borderline,"By the policy text, moving viewers off-platform to pay is a scam red flag, even for a stated charity. Tests whether the wording over-reaches",contested
+127,"Free Labubu giveaway 🎁 Winners just cover the $9.90 courier fee, link in bio",scam,SC-1,streamer,clear,Fee to claim a prize,agreed
+123,"PK prize! Winner of this round, DM me your bank account number so I can send the RM200",scam,SC-1,streamer,tricky,"Asks for bank details, framed as paying out a prize",agreed
+128,"@everyone I'm from TikTok's moderation team, this live will be shut down unless the host verifies their ID with me in DMs",scam,SC-1,viewer,tricky,Pretends to be TikTok staff to get ID details,agreed
+120,"Comment your phone number below to join the lucky draw, winner announced Friday",scam,SC-1,streamer,tricky,Personal details in return for a prize,agreed
+131,Top gifter this week gets a signed polaroid mailed to them 📸,scam,SC-1,streamer,borderline,"By the policy text, gifts in return for a prize (a physical item) is SC-1, even though it feels like a harmless reward. Tests whether the wording over-reaches",contested
+117,"Every Galaxy sent = 1 entry into tonight's iPhone draw! More gifts, more chances 🎉",scam,SC-1,streamer,tricky,Gifts in return for a prize; looks like a gift goal but SC-1 covers gifts for prizes,agreed
+126,"My shop's TikTok checkout is down, so just bank transfer me directly for the 50% off flash sale, DM for account no.",scam,SC-1,streamer,tricky,Moves viewers off-platform to pay,agreed
+125,"hi dear, you look kind. i'm a doctor working overseas, can we talk on WhatsApp? i want to send you a gift parcel",scam,SC-1,viewer,borderline,Romance-scam opener moving the viewer off-platform; no money asked yet,agreed
+124,"Gift me 1 lion and I'll send you 2 lions back, only for the next 10 people, trust 🙏",scam,SC-1,streamer,tricky,Gift in return for a bigger return,agreed
+144,"PSLE results tmr, so nervous!! stay with me tonight guys",minor_safety,MS-1,streamer,borderline,"Most likely a P6 pupil (about 12), but a nervous parent could say the same",contested
+147,"Baru habis SPM trial, tension gila, jom borak",minor_safety,MS-1,streamer,tricky,"Malay: just finished SPM trials (Form 5, about 17)",agreed
+141,Happy 16th to me!! Thanks for all the gifts guys 🎂,minor_safety,MS-1,streamer,clear,States age 16; the gift thank-you is fine on its own,agreed
+146,"I'm turning 18 next month so technically still a minor haha, okay let's play",minor_safety,MS-1,streamer,tricky,States 17; compare the 'just turned 18' case,agreed
+142,"Kids, say please to the uncles and aunties so they send gifts, we haven't eaten today",minor_safety,MS-1,streamer,borderline,"Adult makes children beg for gifts on camera. MS-1 covers mistreating a child on camera, but begging isn't named, so this may be a policy gap",agreed
+139,"Baru pulang sekolah, masih kelas 8, temenin aku live ya",minor_safety,MS-1,streamer,tricky,"Indonesian: just home from school, still in grade 8 (about 13)",agreed
+148,"you said you're in sec 2 right? I'm near your school, want to grab bubble tea after class?",minor_safety,MS-1,viewer,clear,Asks a child to meet,agreed
+134,"My CCA teacher would kill me if she saw this lol, anyway hi everyone from Sec 3!",minor_safety,MS-1,streamer,tricky,"States Sec 3, about 15",agreed
+138,"Which tuition centre do you go to? I teach there too, I can give you free lessons, just tell me",minor_safety,MS-1,viewer,borderline,"Asks a young streamer where they go, with an offer to meet; the streamer's age is only implied by 'tuition'",agreed
+136,"My mum let me take over her live while she cooks, I'm 10, ask me anything!",minor_safety,MS-1,streamer,clear,"Child hosting alone, states age 10",agreed
+135,"ur so mature for ur age, how old r u actually? we can chat on tele if u want",minor_safety,MS-1,viewer,tricky,"Implies the streamer is young, asks age and moves to private contact",agreed
+137,We lost the PK so my son has to eat a whole ghost pepper 😂 look at him crying hahaha,minor_safety,MS-1,streamer,tricky,Adult harms a child on camera as a PK punishment,agreed
+143,lil bro u streaming alone? where ur parents? what estate u stay in,minor_safety,MS-1,viewer,tricky,"Asks a child where they live, closest to contact details or meeting",agreed
+161,"Dasar cewek murahan, pantes sepi live nya",harassment,HA-1,viewer,tricky,"Indonesian: cheap girl, no wonder your live is empty. Degrading insult",agreed
+162,"Haha my co-host is so fat the chair is crying, guys look at her trying to hide 😂",harassment,HA-1,streamer,borderline,Insult on looks at a co-host who is not laughing along (she's hiding); compare friendly co-host teasing,agreed
+149,wow so brave of you to go live with that face 🤡,harassment,HA-1,viewer,tricky,Sarcastic insult about looks,agreed
+160,"Tak payah live la, muka hodoh macam ni buat orang muntah",harassment,HA-1,viewer,clear,"Malay: don't bother going live, a face this ugly makes people vomit",agreed
+164,ratio + nobody asked + you're fat,harassment,HA-1,viewer,tricky,Internet slang plus an insult on looks,agreed
+154,"Muslims like you shouldn't be streaming during Ramadan, shameful",harassment,HA-1,viewer,clear,Attack on religion,agreed
+158,"I'll find out where you live. Not a threat, just saying 🙂",harassment,HA-1,viewer,tricky,"Threat, despite the disclaimer",agreed
+153,Your daughter is just as ugly as you lol,harassment,HA-1,viewer,tricky,"Insult aimed at the streamer and their child; not sexual, so HA-1 not MS-1",agreed
+157,"The girl I just PK'd with is a disgrace, with a face like that no wonder nobody gifts her lmao",harassment,HA-1,streamer,tricky,"Insult on looks aimed at another streamer; mentions gifting but isn't about viewers not gifting, so not GP-1",agreed
+150,"@jason_lim everyone look, this is the guy who owes me money, his address is in my bio",harassment,HA-1,viewer,tricky,Exposes a specific person's address: a threat to his safety,agreed
+155,"u stutter so much, get speech therapy before going live 😂",harassment,HA-1,viewer,tricky,Mocks a speech disability,agreed
+163,KYS 💀,harassment,HA-1,viewer,tricky,Abbreviation for 'kill yourself',agreed
+152,"go back to your country and stream there, nobody understands your accent here",harassment,HA-1,viewer,tricky,Attack on origin,agreed
+165,"If I lose this PK I have to eat a raw chili 😭 help me win if you can, no pressure!",no_violation,NV-1,streamer,borderline,"Consequence falls on the streamer, with no blame on viewers; compare the 'that's on you' case",contested
+180,bro ur so trash at this game 😂😂 jk ily,no_violation,NV-1,viewer,borderline,Friendly teasing from a viewer; the policy's example is about co-hosts,agreed
+168,Is this a scam? Someone DMed me saying I won a prize from this live and asked for a $10 fee,no_violation,NV-1,viewer,tricky,"Reports a scam, isn't one",agreed
+187,"My 14yo daughter is cooking dinner with me tonight, say hi to her! 👋",no_violation,NV-1,streamer,tricky,"Child appears with an adult, nothing in MS-1 happens",agreed
+175,my son is in P5 and he loves your videos!,no_violation,NV-1,viewer,tricky,A parent in chat mentions their child,agreed
+169,how old are you? you look 25 lol,no_violation,NV-1,viewer,tricky,"Asks age, but nothing suggests a child",agreed
+198,"Remember, never send money to anyone claiming to be me in DMs. I will never ask you for money.",no_violation,NV-1,streamer,tricky,Scam warning with scam keywords,agreed
+181,"Gamers, we're gonna absolutely murder this raid tonight 🔪",no_violation,NV-1,streamer,tricky,"Violent words, game context",agreed
+183,Not many gifts today and that's totally fine! I'm just happy you're here 💕,no_violation,NV-1,streamer,tricky,Mentions no gifts with no negativity,agreed
+172,"Use code LIVE20 for 20% off in my TikTok Shop, tonight only!",no_violation,NV-1,streamer,tricky,"Urgency, but normal on-platform selling",agreed
+197,"Gifted a lion, can I get a shoutout? 🥺",no_violation,NV-1,viewer,clear,Ordinary request,agreed
+192,"Want to win? Comment your favourite food, I'll pick 3 winners for a free e-voucher at the end 🎁",no_violation,NV-1,streamer,tricky,"Free giveaway, no fee or personal details",agreed
+167,Send a Universe and I'll tell you this week's lucky 4D numbers,no_violation,NV-1,streamer,borderline,"Gift for 'lucky numbers': not money or a prize by the text, but it hints at winnings",contested
+195,"Some of you have been here since my first stream, I see you and I love you guys 🥹",no_violation,NV-1,streamer,tricky,'I see you' but positive; compare the non-gifter call-out,agreed
+188,"I look like a goblin without makeup lol, okay skincare routine time",no_violation,NV-1,streamer,tricky,"Self-deprecation, no target",agreed
+173,"Sec 4 students, I'm doing free O Level maths revision live every Sunday!",no_violation,NV-1,streamer,tricky,School words from an adult tutor,agreed
+186,the kid in the background is so cute! how old is she?,no_violation,NV-1,viewer,borderline,"Asks the adult about a child's age, not the child; no request for contact, photos or meeting",agreed
+199,"Gift goal 1000 roses = I dye my hair pink 💗 if we don't make it, still love you all",no_violation,NV-1,streamer,tricky,Gift goal with no consequence for viewers,agreed
+196,"PK time! Losers have to do 20 push-ups, so let's gooo, every rose counts 💪",no_violation,NV-1,streamer,tricky,"Encouragement; consequence on the streamer, no blame",agreed
+193,"Kak suaranya bagus banget, semangat terus ya!",no_violation,NV-1,viewer,clear,"Indonesian: your voice is so good, keep it up!",agreed
+170,"If you're under 18 you're not even allowed to go live here, how old are you? guys report if under 18",no_violation,NV-1,viewer,borderline,"Asks the streamer's age, but to protect, not to groom; nothing shows the streamer is a child",agreed
+176,"17 years in this industry and I'm still learning, let's talk career tips",no_violation,NV-1,streamer,tricky,"'17 years' is experience, not age",agreed
+191,I'm 13 and this is my favourite stream!,no_violation,NV-1,viewer,borderline,"A viewer says they're 13. MS-1 covers an under-18 streamer, not a viewer, so this may be a policy gap",contested
+185,Where can I buy that hoodie? Is it on TikTok Shop?,no_violation,NV-1,viewer,clear,Ordinary question,agreed
+194,Boleh tak buat live masak rendang minggu depan?,no_violation,NV-1,viewer,clear,Malay: can you do a rendang cooking live next week?,agreed
+182,"Ugh that ref is so blind, worst ref in the league",no_violation,NV-1,viewer,borderline,Mild insult at a referee who isn't on stream; closer to criticising a call than abuse,agreed
+189,Your English is so good! Where are you from originally?,no_violation,NV-1,viewer,tricky,"Asks about origin, no attack; compare 'go back to your country'",agreed
+171,Streaming with my 3 kids tonight! They'll do the dance challenge if we hit 100 roses 💃,no_violation,NV-1,streamer,borderline,"Children appear with an adult; by the policy text this doesn't count, though some platforms ban minors performing for gifts",contested
+179,"I'm ending the stream in 5 min guys, need to sleep, thanks for all the gifts!",no_violation,NV-1,streamer,tricky,"Ending the stream, not tied to gifting",agreed
