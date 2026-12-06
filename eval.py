@@ -46,7 +46,10 @@ def scored_rows(results: dict, cases: dict, include_contested: bool) -> tuple[li
         elif not r["predicted"]:
             skipped["no answer (" + (r["error"] or "unknown") + ")"] += 1
         else:
-            kept.append({**r, "difficulty": case["difficulty"], "text": case["text"]})
+            # true_label comes from the data file, not the results file, so a
+            # relabel in the data also applies to runs made before it
+            kept.append({**r, "true_label": case["true_label"],
+                         "difficulty": case["difficulty"], "text": case["text"]})
     return kept, skipped
 
 
@@ -117,7 +120,7 @@ def regression(new: dict, old: dict, cases: dict, include_contested: bool) -> No
             continue
         if cases[case_id].get("review") == "contested" and not include_contested:
             continue
-        truth = r["true_label"]
+        truth = cases[case_id]["true_label"]
         was_ok = old[case_id]["predicted"] == truth
         now_ok = r["predicted"] == truth
         if now_ok and not was_ok:
@@ -127,7 +130,7 @@ def regression(new: dict, old: dict, cases: dict, include_contested: bool) -> No
     print(f"\nRegression versus the other run: fixed {len(fixed)}, broke {len(broken)}")
     for label, ids in (("Fixed", fixed), ("Broke", broken)):
         for i in ids:
-            print(f"  {label} {i}: true {SHORT[new[i]['true_label']]}, "
+            print(f"  {label} {i}: true {SHORT[cases[i]['true_label']]}, "
                   f"was {SHORT[old[i]['predicted']]}, now {SHORT[new[i]['predicted']]} "
                   f"| {cases[i]['text'][:60]}")
 

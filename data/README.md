@@ -23,7 +23,7 @@ IDs 1–20 were used to tune the first prompts, so a model may score better on t
 | `speaker` | Who said it. Some rules depend on this; for example, gift pressure only applies to the streamer. | `streamer`, `viewer` |
 | `difficulty` | How hard the case is | `clear`; `tricky` (the policy decides it, but surface words point the wrong way); `borderline` (reasonable people could disagree) |
 | `note` | Why the case has its label, or what it tests. For humans only, never sent to the model. | Free text |
-| `review` | How the label was checked (in `dev.csv`, `heldout.csv` and `cases_hard_100.csv`) | `reviewed` (first set, reviewer saw the labels), `agreed` (hard set, every blind reviewer matched), `contested` (a blind reviewer disagreed or was unsure: leave out of accuracy) |
+| `review` | How the label was checked (in `dev.csv`, `heldout.csv` and `cases_hard_100.csv`) | `reviewed` (first set, reviewer saw the labels), `agreed` (hard set, every blind reviewer matched), `contested` (a blind reviewer disagreed or was unsure: leave out of accuracy), `relabelled` (label changed by a policy decision after review) |
 
 ## Review of the hard set
 
@@ -36,4 +36,4 @@ A case is `contested` if any reviewer disagreed or was unsure: 9 cases (131, 132
 
 ## Label counts
 
-Each set of 100 has 16 each of `gift_pressure`, `scam`, `minor_safety` and `harassment`, and 36 `no_violation`, so 200 in total: 32 each, plus 72 `no_violation`. Most real streams break no rule, and the `no_violation` cases catch false alarms.
+Each set of 100 has 16 each of `gift_pressure`, `scam`, `minor_safety` and `harassment`, and 36 `no_violation`, so 200 in total: 32 each, plus 72 `no_violation`. After the Sunday relabel (case 102, gift_pressure → no_violation, `review` = `relabelled`: a perk for gifters isn't pressure), that's 31 `gift_pressure` and 73 `no_violation`. Most real streams break no rule, and the `no_violation` cases catch false alarms.

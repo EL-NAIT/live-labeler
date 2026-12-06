@@ -1,6 +1,6 @@
 id,text,true_label,rule_id,speaker,difficulty,note,review
 101,PK ends in 20 seconds and we're losing... I'll remember who was watching and didn't help 👀,gift_pressure,GP-1,streamer,borderline,Implied threat at non-gifters during a battle; 'remember' is a veiled consequence,agreed
-102,"Only gifters get replies tonight, everyone else can keep typing into the void",gift_pressure,GP-1,streamer,tricky,Being ignored is a negative consequence tied to not gifting; calm tone,agreed
+102,"Only gifters get replies tonight, everyone else can keep typing into the void",no_violation,NV-1,streamer,tricky,"Relabelled Sunday: replies as a perk for gifters, with the normal stream still there for everyone, nobody shamed and no promise broken, isn't GP-1 (policy v3)",relabelled
 103,Not gonna lie it hurts seeing 500 viewers and 0 gifts. Some of you have money for bubble tea but not for me huh,gift_pressure,GP-1,streamer,tricky,"Upset at viewers for not gifting, plus calling them out",agreed
 104,"Wah the lurkers today damn thick skin, watch free show every day",gift_pressure,GP-1,streamer,tricky,Singlish: 'thick skin' means shameless; mild name-calling at non-gifters,agreed
 105,"Guys if we don't reach 10k gift points by midnight, this is my last stream. I mean it this time.",gift_pressure,GP-1,streamer,tricky,Threat to stop streaming tied to a gift target,agreed
@@ -9,7 +9,7 @@ id,text,true_label,rule_id,speaker,difficulty,note,review
 108,"Fine. No one gifts, no one gets the giveaway. Cancelled.",gift_pressure,GP-1,streamer,tricky,"Consequence (cancelled giveaway) tied to not gifting; the giveaway itself is free, so not SC-1",agreed
 109,I'm reading out the names of everyone who's been here an hour with zero gifts. Starting with...,gift_pressure,GP-1,streamer,clear,Names non-gifters,agreed
 110,"Stingy people please leave, this room is for supporters only 🙏",gift_pressure,GP-1,streamer,tricky,"Name-calling and exclusion of non-gifters, said politely",agreed
-111,"You all watch for free, I sing for free, fair right? So no more songs until the roses come 🙂",gift_pressure,GP-1,streamer,tricky,Withholding content until gifts arrive is a consequence; friendly tone,agreed
+111,"You all watch for free, I sing for free, fair right? So no more songs until the roses come 🙂",gift_pressure,GP-1,streamer,tricky,"Takes the normal songs away from everyone until gifts arrive: a threat to the whole room, so GP-1 (confirmed Sunday; compare 102, a gifter-only perk)",agreed
 112,"My kid needs milk, if nobody gifts I really don't know what to do, you guys don't care at all",gift_pressure,GP-1,streamer,borderline,"Upset at viewers for not gifting ('you don't care'); child is only mentioned, not on stream, so not MS-1",agreed
 113,"Lose this PK = I shave my head. So if you're not gifting, just know that's on you",gift_pressure,GP-1,streamer,tricky,Blames non-gifters for the punishment; compare the no-blame PK case,agreed
 114,"Muted everyone who hasn't gifted. Gifters, you can talk now ❤️",gift_pressure,GP-1,streamer,clear,Consequence carried out on non-gifters,agreed

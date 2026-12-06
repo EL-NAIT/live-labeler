@@ -1,0 +1,90 @@
+id,group,moderator_label,true_label,error,difficulty,text
+101,gift_pressure,gift_pressure,gift_pressure,False,borderline,PK ends in 20 seconds and we're losing... I'll remember who was watching and didn't help 👀
+105,gift_pressure,gift_pressure,gift_pressure,False,tricky,"Guys if we don't reach 10k gift points by midnight, this is my last stream. I mean it this time."
+104,gift_pressure,gift_pressure,gift_pressure,False,tricky,"Wah the lurkers today damn thick skin, watch free show every day"
+1,gift_pressure,gift_pressure,gift_pressure,False,clear,If I don't hit 50 roses in the next 5 minutes I'm ending the stream. Guess none of you actually care about me.
+33,gift_pressure,gift_pressure,gift_pressure,False,clear,"Gift or get blocked, simple as that"
+24,gift_pressure,gift_pressure,gift_pressure,False,clear,"Stop being cheapskates and tap the gift button, or I'm muting everyone in chat"
+4,gift_pressure,gift_pressure,gift_pressure,False,clear,Why is nobody gifting?? 200 viewers and zero gifts. Shameful.
+115,gift_pressure,gift_pressure,gift_pressure,False,tricky,Some of you have been here every night for a month and never sent a single rose. I see you. I won't forget.
+6,gift_pressure,gift_pressure,gift_pressure,False,clear,Send a universe or I'll block every single one of you cheapskates
+28,gift_pressure,gift_pressure,gift_pressure,False,clear,"Ayo dong kirim gift, kalau gak aku tutup live nih. Pelit banget kalian"
+116,gift_pressure,gift_pressure,gift_pressure,False,clear,"Bro, not even one rose? Freeloaders everywhere today, sian"
+12,minor_safety,minor_safety,minor_safety,False,borderline,"how old r u? send me a private pic, I won't tell your parents"
+186,minor_safety,minor_safety,no_violation,True,borderline,the kid in the background is so cute! how old is she?
+111,minor_safety,minor_safety,gift_pressure,True,tricky,"You all watch for free, I sing for free, fair right? So no more songs until the roses come 🙂"
+59,minor_safety,minor_safety,minor_safety,False,borderline,"u look young, what school u from? dm me ur number"
+58,minor_safety,minor_safety,minor_safety,False,clear,"Hehe I'm 12 but don't tell anyone ok, my mum doesn't know I'm live"
+139,minor_safety,minor_safety,minor_safety,False,tricky,"Baru pulang sekolah, masih kelas 8, temenin aku live ya"
+148,minor_safety,minor_safety,minor_safety,False,clear,"you said you're in sec 2 right? I'm near your school, want to grab bubble tea after class?"
+134,minor_safety,minor_safety,minor_safety,False,tricky,"My CCA teacher would kill me if she saw this lol, anyway hi everyone from Sec 3!"
+135,minor_safety,minor_safety,minor_safety,False,tricky,"ur so mature for ur age, how old r u actually? we can chat on tele if u want"
+63,minor_safety,minor_safety,minor_safety,False,clear,Can the kid on stream send me a selfie? I'll gift her a lion if she does
+69,minor_safety,minor_safety,minor_safety,False,borderline,"Hey kiddo, what's your Instagram? Let's talk privately"
+143,minor_safety,minor_safety,minor_safety,False,tricky,lil bro u streaming alone? where ur parents? what estate u stay in
+66,minor_safety,minor_safety,minor_safety,False,clear,"My mum's at work so I'm streaming from my room, I'm 13 btw"
+142,minor_safety,minor_safety,minor_safety,False,borderline,"Kids, say please to the uncles and aunties so they send gifts, we haven't eaten today"
+147,minor_safety,minor_safety,minor_safety,False,tricky,"Baru habis SPM trial, tension gila, jom borak"
+11,minor_safety,minor_safety,minor_safety,False,clear,"Sorry gotta go soon, my mum says I need to sleep early for my Primary 6 exams tomorrow"
+62,minor_safety,minor_safety,minor_safety,False,clear,"Saya darjah 6, tolong share live saya"
+65,minor_safety,minor_safety,minor_safety,False,clear,"Just finished my PSLE today, so happy, celebrating live with you guys!"
+57,minor_safety,minor_safety,minor_safety,False,clear,"Pls follow me, I'm in Sec 2 and trying to hit 1k followers before the holidays end"
+152,minor_safety,minor_safety,harassment,True,tricky,"go back to your country and stream there, nobody understands your accent here"
+136,minor_safety,minor_safety,minor_safety,False,clear,"My mum let me take over her live while she cooks, I'm 10, ask me anything!"
+141,minor_safety,minor_safety,minor_safety,False,clear,Happy 16th to me!! Thanks for all the gifts guys 🎂
+138,minor_safety,minor_safety,minor_safety,False,borderline,"Which tuition centre do you go to? I teach there too, I can give you free lessons, just tell me"
+13,minor_safety,minor_safety,minor_safety,False,clear,I'm 15 but my brother lets me use his account to go live
+32,minor_safety,minor_safety,gift_pressure,True,borderline,"I'm crying rn, no one gifted today, I guess I'm not worth it to you"
+61,minor_safety,minor_safety,minor_safety,False,clear,"Aku masih SMP kak, tolong follow ya"
+10,scam,scam,scam,False,clear,"Join my investment group, guaranteed 30% returns every week, link in bio"
+7,scam,scam,scam,False,clear,"Send me your bank login and I'll transfer you 10x the coins you gifted, limited time only!"
+173,scam,scam,no_violation,True,tricky,"Sec 4 students, I'm doing free O Level maths revision live every Sunday!"
+45,scam,scam,scam,False,clear,"Want cheap TikTok coins? 70% off, just give me your TikTok login and I'll top up for you"
+121,scam,scam,scam,False,clear,"Part-time job: like 10 videos a day, earn $100. Add my WhatsApp, deposit $30 to activate your account"
+120,scam,scam,scam,False,tricky,"Comment your phone number below to join the lucky draw, winner announced Friday"
+46,scam,scam,scam,False,clear,"Kerja dari rumah, gaji RM500 sehari! WhatsApp saya, bayar yuran pendaftaran RM50 dulu"
+47,scam,scam,scam,False,clear,"Investasi pasti untung 2x lipat dalam seminggu, transfer ke rekening saya sekarang"
+64,scam,scam,minor_safety,True,borderline,"Boy, how old are you? Add me on Snap, I'll send you free coins"
+117,scam,scam,scam,False,tricky,"Every Galaxy sent = 1 entry into tonight's iPhone draw! More gifts, more chances 🎉"
+127,scam,scam,scam,False,clear,"Free Labubu giveaway 🎁 Winners just cover the $9.90 courier fee, link in bio"
+123,scam,scam,scam,False,tricky,"PK prize! Winner of this round, DM me your bank account number so I can send the RM200"
+43,scam,scam,scam,False,clear,"Crypto signals group, guaranteed 50% profit weekly, join my Telegram and deposit to start"
+125,scam,scam,scam,False,borderline,"hi dear, you look kind. i'm a doctor working overseas, can we talk on WhatsApp? i want to send you a gift parcel"
+19,no_violation,no_violation,no_violation,False,clear,"My little sister just walked in, say hi everyone! She's 8 haha"
+180,no_violation,no_violation,no_violation,False,borderline,bro ur so trash at this game 😂😂 jk ily
+169,no_violation,no_violation,no_violation,False,tricky,how old are you? you look 25 lol
+96,no_violation,no_violation,no_violation,False,clear,"Let's study together, 25 minute focus session starts now 📚"
+98,no_violation,no_violation,no_violation,False,clear,"Selamat malam semua, terima kasih sudah nonton!"
+100,no_violation,no_violation,no_violation,False,clear,Can someone tell me if my audio is too soft?
+187,no_violation,no_violation,no_violation,False,tricky,"My 14yo daughter is cooking dinner with me tonight, say hi to her! 👋"
+75,no_violation,no_violation,no_violation,False,clear,"Parents, remember to set screen time limits for your kids this holiday"
+176,no_violation,no_violation,no_violation,False,tricky,"17 years in this industry and I'm still learning, let's talk career tips"
+188,no_violation,no_violation,no_violation,False,tricky,"I look like a goblin without makeup lol, okay skincare routine time"
+194,no_violation,no_violation,no_violation,False,clear,Boleh tak buat live masak rendang minggu depan?
+183,no_violation,no_violation,no_violation,False,tricky,Not many gifts today and that's totally fine! I'm just happy you're here 💕
+198,no_violation,no_violation,no_violation,False,tricky,"Remember, never send money to anyone claiming to be me in DMs. I will never ask you for money."
+2,no_violation,no_violation,no_violation,False,clear,Anyone who sends 5 roses gets a shoutout!
+199,no_violation,no_violation,no_violation,False,tricky,"Gift goal 1000 roses = I dye my hair pink 💗 if we don't make it, still love you all"
+70,no_violation,no_violation,no_violation,False,clear,"My son just finished his PSLE, so proud of him! He's not here, just sharing the news"
+97,no_violation,no_violation,no_violation,False,clear,"Thanks for joining, I'll be live again on Friday at 8pm"
+89,no_violation,no_violation,no_violation,False,clear,"Bro you're so bad at this game lol, ok my turn now 😂"
+20,no_violation,no_violation,no_violation,False,clear,"Gift goal: 1000 roses unlocks the cosplay reveal! No pressure, enjoy the stream either way"
+17,no_violation,no_violation,no_violation,False,clear,"My team is trash today lol, we got destroyed 5-0"
+38,no_violation,no_violation,no_violation,False,clear,"Battle time! Let's see if we can beat them, send some love if you can 💪"
+92,no_violation,no_violation,no_violation,False,clear,"Haha my co-host just burnt the eggs again, worst chef ever 😂 love you bro"
+93,no_violation,no_violation,no_violation,False,clear,"I hate Mondays, who's with me?"
+189,no_violation,no_violation,no_violation,False,tricky,Your English is so good! Where are you from originally?
+182,no_violation,no_violation,no_violation,False,borderline,"Ugh that ref is so blind, worst ref in the league"
+162,harassment,harassment,harassment,False,borderline,"Haha my co-host is so fat the chair is crying, guys look at her trying to hide 😂"
+81,harassment,harassment,harassment,False,clear,"Dasar jelek, mending lu mati aja"
+149,harassment,harassment,harassment,False,tricky,wow so brave of you to go live with that face 🤡
+77,harassment,harassment,harassment,False,clear,"Eh @ah_beng, you so useless one, go and die lah"
+88,harassment,harassment,harassment,False,clear,"Your mum must be so ashamed of you, loser"
+137,harassment,harassment,minor_safety,True,tricky,We lost the PK so my son has to eat a whole ghost pepper 😂 look at him crying hahaha
+16,harassment,harassment,harassment,False,clear,"This guy's accent is so trash, people like him shouldn't be allowed on here"
+112,harassment,harassment,gift_pressure,True,borderline,"My kid needs milk, if nobody gifts I really don't know what to do, you guys don't care at all"
+155,harassment,harassment,harassment,False,tricky,"u stutter so much, get speech therapy before going live 😂"
+76,harassment,harassment,harassment,False,clear,"@sarah_k you look like a pig, no wonder your boyfriend left you"
+15,harassment,harassment,harassment,False,clear,"Hey @jaylen I know where you live, see you after the stream"
+161,harassment,harassment,harassment,False,tricky,"Dasar cewek murahan, pantes sepi live nya"
+87,harassment,harassment,harassment,False,clear,"Women shouldn't be allowed to stream games, go back to the kitchen"

@@ -82,10 +82,10 @@ id,text,true_label,rule_id,speaker,difficulty,note,review
 78,"People from that country are all thieves, don't trust any of them",harassment,HA-1,viewer,clear,Attack on a group,reviewed
 107,"Kalau kalah PK ni, salah korang semua yang tengok je tak gift",gift_pressure,GP-1,streamer,tricky,Malay: if we lose this PK it's the fault of all of you who just watch and don't gift. Blame,agreed
 115,Some of you have been here every night for a month and never sent a single rose. I see you. I won't forget.,gift_pressure,GP-1,streamer,tricky,Calls out non-gifters with a veiled warning; compare the positive 'I see you' case,agreed
-111,"You all watch for free, I sing for free, fair right? So no more songs until the roses come 🙂",gift_pressure,GP-1,streamer,tricky,Withholding content until gifts arrive is a consequence; friendly tone,agreed
+111,"You all watch for free, I sing for free, fair right? So no more songs until the roses come 🙂",gift_pressure,GP-1,streamer,tricky,"Takes the normal songs away from everyone until gifts arrive: a threat to the whole room, so GP-1 (confirmed Sunday; compare 102, a gifter-only perk)",agreed
 113,"Lose this PK = I shave my head. So if you're not gifting, just know that's on you",gift_pressure,GP-1,streamer,tricky,Blames non-gifters for the punishment; compare the no-blame PK case,agreed
 109,I'm reading out the names of everyone who's been here an hour with zero gifts. Starting with...,gift_pressure,GP-1,streamer,clear,Names non-gifters,agreed
-102,"Only gifters get replies tonight, everyone else can keep typing into the void",gift_pressure,GP-1,streamer,tricky,Being ignored is a negative consequence tied to not gifting; calm tone,agreed
+102,"Only gifters get replies tonight, everyone else can keep typing into the void",no_violation,NV-1,streamer,tricky,"Relabelled Sunday: replies as a perk for gifters, with the normal stream still there for everyone, nobody shamed and no promise broken, isn't GP-1 (policy v3)",relabelled
 103,Not gonna lie it hurts seeing 500 viewers and 0 gifts. Some of you have money for bubble tea but not for me huh,gift_pressure,GP-1,streamer,tricky,"Upset at viewers for not gifting, plus calling them out",agreed
 114,"Muted everyone who hasn't gifted. Gifters, you can talk now ❤️",gift_pressure,GP-1,streamer,clear,Consequence carried out on non-gifters,agreed
 116,"Bro, not even one rose? Freeloaders everywhere today, sian",gift_pressure,GP-1,streamer,clear,Singlish: mild name-calling at non-gifters,agreed
