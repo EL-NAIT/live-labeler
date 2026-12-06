@@ -36,9 +36,11 @@ MODEL = "gemini-3.5-flash-lite"
 MAX_ATTEMPTS = 5          # tries per case on 503 (busy) or 429 (rate limit)
 SLEEP_BETWEEN_CASES = 5   # seconds, to stay under the free-tier rate limit
 
-# Routing thresholds: placeholders until the calibration check on the dev set.
-THRESHOLDS = {"minor_safety": 0.9}
-DEFAULT_THRESHOLD = 0.7
+# Routing thresholds, set from the calibration check on the 162-case dev set
+# (python eval.py): at 0.99, 28 of 154 cases go to humans and unseen mistakes
+# drop from 8 to 4. Minor safety stays stricter than the default.
+THRESHOLDS = {"minor_safety": 1.0}
+DEFAULT_THRESHOLD = 0.99
 
 LOG_PATH = Path("logs/runs.jsonl")
 

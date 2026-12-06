@@ -4,16 +4,21 @@ Nothing is re-run: both sides are read from files the same way.
   workflow v2   results/wf2_policy-v2_dev.csv, tokens from logs/runs.jsonl
   agent         results/agent_dev.csv (tokens are in the CSV)
 
-Cases are grouped so the comparison stays honest:
+Contested cases are left out, as in eval.py. The rest are grouped so the
+comparison stays honest:
   borderline     marked borderline in the data before any model ran (the fair test)
   workflow_miss  cases workflow v2 got wrong, picked after seeing its results,
                  so this group is biased toward the agent
   other          anything else the agent was run on
 
+A last block covers the cases workflow v2 is unsure about (below its routing
+threshold, read from workflow_v2.py), which is where the agent is meant to work.
+
 Usage:
   python compare.py
 """
 
+import ast
 import csv
 import json
 from pathlib import Path
@@ -49,6 +54,43 @@ def workflow_tokens() -> dict[str, int]:
             for e in runs[latest_full]}
 
 
+def workflow_thresholds() -> tuple[dict, float]:
+    """Read THRESHOLDS and DEFAULT_THRESHOLD straight from workflow_v2.py, so the two
+    files can't disagree. (Parsed, not imported: importing would need an API key.)"""
+    found = {}
+    for node in ast.parse(Path("workflow_v2.py").read_text()).body:
+        if isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Name):
+            name = node.targets[0].id
+            if name in ("THRESHOLDS", "DEFAULT_THRESHOLD"):
+                found[name] = ast.literal_eval(node.value)
+    return found["THRESHOLDS"], found["DEFAULT_THRESHOLD"]
+
+
+def is_unsure(wf_row: dict, thresholds: dict, default: float) -> bool:
+    """True if workflow v2 sends this case to a human: no answer, or confidence
+    below the threshold for its label. Same rule as route() in workflow_v2.py."""
+    if not wf_row["predicted"]:
+        return True
+    return float(wf_row["confidence"]) < thresholds.get(wf_row["predicted"], default)
+
+
+def report(name: str, rows: list[dict]) -> None:
+    """Accuracy and tokens for one group, plus every case where the two differ."""
+    n = len(rows)
+    wf_ok = sum(r["workflow"] == r["true"] for r in rows)
+    ag_ok = sum(r["agent"] == r["true"] for r in rows)
+    wf_t = sum(r["wf_tokens"] for r in rows)
+    ag_t = sum(r["agent_tokens"] for r in rows)
+    print(f"\n{name} ({n} cases)")
+    print(f"  Correct: workflow {wf_ok}/{n}, agent {ag_ok}/{n}")
+    ratio = f" ({ag_t / wf_t:.1f}x)" if wf_t else ""
+    print(f"  Tokens:  workflow {wf_t}, agent {ag_t}{ratio}")
+    for r in rows:
+        if r["workflow"] != r["agent"]:
+            print(f"  Differ on case {r['id']}: true {r['true']}, "
+                  f"workflow {r['workflow'] or '-'}, agent {r['agent'] or '-'}")
+
+
 def group_of(case: dict, wf_row: dict) -> str:
     """Which comparison group a case belongs to (see the top of the file)."""
     if case["difficulty"] == "borderline":
@@ -63,36 +105,40 @@ def main() -> None:
     wf = load_csv(WORKFLOW_RESULTS)
     agent = load_csv(AGENT_RESULTS)
     wf_tok = workflow_tokens()
+    thresholds, default = workflow_thresholds()
+    unsure_rows = []
 
     groups: dict[str, list[dict]] = {}
+    contested = []
     for case_id, a in agent.items():
         case = cases[case_id]
-        groups.setdefault(group_of(case, wf[case_id]), []).append({
+        if case.get("review") == "contested":
+            contested.append(case_id)   # answer key in doubt: same rule as eval.py
+            continue
+        row = {
             "id": case_id,
             "true": case["true_label"],
             "workflow": wf[case_id]["predicted"],
             "agent": a["predicted"],
             "wf_tokens": wf_tok.get(case_id, 0),
             "agent_tokens": int(a["tokens_in"]) + int(a["tokens_out"]),
-        })
+        }
+        groups.setdefault(group_of(case, wf[case_id]), []).append(row)
+        if is_unsure(wf[case_id], thresholds, default):
+            unsure_rows.append(row)
 
+    if contested:
+        print(f"Left out {len(contested)} contested cases: {', '.join(contested)}")
     for name in ("borderline", "workflow_miss", "other"):
-        rows = groups.get(name)
-        if not rows:
-            continue
-        n = len(rows)
-        wf_ok = sum(r["workflow"] == r["true"] for r in rows)
-        ag_ok = sum(r["agent"] == r["true"] for r in rows)
-        wf_t = sum(r["wf_tokens"] for r in rows)
-        ag_t = sum(r["agent_tokens"] for r in rows)
-        print(f"\n{name} ({n} cases)")
-        print(f"  Correct: workflow {wf_ok}/{n}, agent {ag_ok}/{n}")
-        ratio = f" ({ag_t / wf_t:.1f}x)" if wf_t else ""
-        print(f"  Tokens:  workflow {wf_t}, agent {ag_t}{ratio}")
-        for r in rows:
-            if r["workflow"] != r["agent"]:
-                print(f"  Differ on case {r['id']}: true {r['true']}, "
-                      f"workflow {r['workflow'] or '-'}, agent {r['agent'] or '-'}")
+        if groups.get(name):
+            report(name, groups[name])
+
+    # The question the design asks: on the cases the workflow itself is unsure
+    # about (it would send them to a human), does the agent do better?
+    # These overlap the groups above.
+    if unsure_rows:
+        report(f"unsure: workflow sends these to a human (default {default}, "
+               f"{thresholds})", unsure_rows)
 
 
 if __name__ == "__main__":

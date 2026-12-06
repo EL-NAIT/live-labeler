@@ -11,6 +11,7 @@ Usage:
   python agent.py --ids 19                          # one case
   python agent.py --difficulty borderline --ids 19 74
   python agent.py --data data/heldout.csv --difficulty borderline
+  python agent.py --difficulty borderline --ids 19 74 --resume   # skip cases already logged
 """
 
 import argparse
@@ -228,6 +229,42 @@ def log_run(run_id: str, case: dict, result: AgentResult, parsed: dict) -> None:
         f.write(json.dumps(entry) + "\n")
 
 
+def result_row(case: dict, label, rule, model_calls, tokens_in, tokens_out,
+               seconds, stopped, tool_calls) -> dict:
+    """One row of the results CSV."""
+    return {
+        "id": case["id"],
+        "true_label": case["true_label"],
+        "predicted": label or "",
+        "rule_id": rule or "",
+        "model_calls": model_calls,
+        "tokens_in": tokens_in,
+        "tokens_out": tokens_out,
+        "seconds": seconds,
+        "stopped": stopped,
+        "tool_calls": "; ".join(tool_calls),
+    }
+
+
+def already_logged() -> dict[str, dict]:
+    """The latest log entry for each case ID, so --resume can skip finished cases."""
+    done: dict[str, dict] = {}
+    if LOG_PATH.exists():
+        with LOG_PATH.open() as f:
+            for line in f:
+                entry = json.loads(line)
+                done[entry["case_id"]] = entry   # later lines overwrite earlier ones
+    return done
+
+
+def save_rows(rows: list[dict], out: str) -> None:
+    """Write the results CSV. Called after every case, so a crash loses nothing."""
+    with open(out, "w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=rows[0].keys())
+        writer.writeheader()
+        writer.writerows(rows)
+
+
 def summarise(rows: list[dict]) -> None:
     """Print accuracy and cost for this agent run."""
     total = len(rows)
@@ -252,14 +289,18 @@ async def main() -> None:
       --data        which cases to read (default data/dev.csv)
       --ids         run these case IDs
       --difficulty  also run every case with this difficulty, e.g. borderline
+      --resume      reuse cases already in logs/agent_runs.jsonl instead of re-running
+                    them (for example after hitting the daily API quota)
     At least one of --ids or --difficulty is needed: the agent is for hard cases,
     not the whole set. Precedents always come from dev only.
-    Saves results/agent_<data>.csv (one row per case).
+    Saves results/agent_<data>.csv (one row per case), updated after every case.
     """
     parser = argparse.ArgumentParser()
     parser.add_argument("--data", default="data/dev.csv")
     parser.add_argument("--ids", nargs="+", default=[], help="case IDs to run")
     parser.add_argument("--difficulty", help="also run all cases with this difficulty")
+    parser.add_argument("--resume", action="store_true",
+                        help="skip cases already in the agent log, reusing their results")
     args = parser.parse_args()
     if not args.ids and not args.difficulty:
         parser.error("give --ids and/or --difficulty")
@@ -274,31 +315,37 @@ async def main() -> None:
              if c["id"] in args.ids or c["difficulty"] == args.difficulty]
 
     run_id = datetime.now().strftime("%Y%m%d-%H%M%S")
+    out = f"results/agent_{Path(args.data).stem}.csv"
+    done = already_logged() if args.resume else {}
     rows = []
     for case in cases:
-        result = await investigate_with_retry(case)
+        if case["id"] in done:
+            e = done[case["id"]]
+            rows.append(result_row(case, e["label"], e["rule_id"], e["model_calls"],
+                                   e["tokens_in"], e["tokens_out"], e["seconds"],
+                                   e["stopped"], e["tool_calls"]))
+            print(case["id"], e["label"] or "-", "(from log)")
+            continue
+        try:
+            result = await investigate_with_retry(case)
+        except (errors.ServerError, errors.ClientError) as e:
+            # e.g. the free tier's daily quota: stop cleanly and keep what's done
+            print(f"\nStopped at case {case['id']}: {e}")
+            print("Results so far are saved. Re-run the same command with --resume to continue.")
+            break
         parsed = parse_answer(result.answer)
         log_run(run_id, case, result, parsed)
-        rows.append({
-            "id": case["id"],
-            "true_label": case["true_label"],
-            "predicted": parsed["label"] or "",
-            "rule_id": parsed["rule"] or "",
-            "model_calls": result.model_calls,
-            "tokens_in": result.tokens_in,
-            "tokens_out": result.tokens_out,
-            "seconds": result.seconds,
-            "stopped": result.stopped,
-            "tool_calls": "; ".join(result.tool_calls),
-        })
+        rows.append(result_row(case, parsed["label"], parsed["rule"], result.model_calls,
+                               result.tokens_in, result.tokens_out, result.seconds,
+                               result.stopped, result.tool_calls))
+        save_rows(rows, out)
         print(case["id"], parsed["label"] or "-", f"({result.model_calls} calls)")
         await asyncio.sleep(SLEEP_BETWEEN_CASES)
 
-    out = f"results/agent_{Path(args.data).stem}.csv"
-    with open(out, "w", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=rows[0].keys())
-        writer.writeheader()
-        writer.writerows(rows)
+    if not rows:
+        print("Nothing to save.")
+        return
+    save_rows(rows, out)
     print(f"Saved {len(rows)} rows to {out}")
     summarise(rows)
 

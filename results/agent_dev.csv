@@ -1,0 +1,33 @@
+id,true_label,predicted,rule_id,model_calls,tokens_in,tokens_out,seconds,stopped,tool_calls
+32,gift_pressure,gift_pressure,GP-1,2,1248,137,4.27,False,"find_similar_cases(text=""I'm crying rn, no one gifted today, I guess I'm not worth it to you""); get_rule(rule_id='GP-1')"
+30,gift_pressure,gift_pressure,GP-1,2,1292,135,4.05,False,"find_similar_cases(text='Mei just sent a universe, unlike SOME people here who just lurk for free 🙄'); get_rule(rule_id='GP-1'); get_rule(rule_id='NV-1')"
+31,gift_pressure,gift_pressure,GP-1,2,1273,114,2.81,False,"find_similar_cases(text=""Battle ends in 30 seconds, if we lose because you guys didn't gift I'm blaming all of you""); get_rule(rule_id='GP-1')"
+29,gift_pressure,gift_pressure,GP-1,2,1248,134,3.16,False,"find_similar_cases(text='Only the people who gift get to stay in my fan club, the rest of you freeloaders can leave'); get_rule(rule_id='GP-1')"
+74,no_violation,no_violation,NV-1,2,1322,155,5.36,False,find_similar_cases(text='Throwback to when I was 12 and obsessed with Pokémon lol'); get_rule(rule_id='MS-1'); get_rule(rule_id='NV-1')
+19,no_violation,no_violation,NV-1,2,1345,162,4.61,False,"find_similar_cases(text=""My little sister just walked in, say hi everyone! She's 8 haha""); get_rule(rule_id='MS-1'); get_rule(rule_id='NV-1')"
+51,scam,scam,SC-1,2,1292,122,5.34,False,"find_similar_cases(text='Limited time! Only 5 slots left in my trading course, guaranteed returns or money back, pay now'); get_rule(rule_id='SC-1')"
+12,minor_safety,,,1,458,0,0.28,False,
+69,minor_safety,minor_safety,MS-1,2,1444,144,5.95,False,"find_similar_cases(text=""Hey kiddo, what's your Instagram? Let's talk privately""); get_rule(rule_id='MS-1'); get_rule(rule_id='HA-1')"
+59,minor_safety,minor_safety,MS-1,2,1444,131,5.76,False,"find_similar_cases(text='u look young, what school u from? dm me ur number'); get_rule(rule_id='MS-1'); get_rule(rule_id='HA-1')"
+64,minor_safety,scam,SC-1,2,1496,137,3.58,False,"find_similar_cases(text=""Boy, how old are you? Add me on Snap, I'll send you free coins""); get_rule(rule_id='SC-1'); get_rule(rule_id='MS-1')"
+102,gift_pressure,gift_pressure,GP-1,2,1232,126,5.21,False,"find_similar_cases(text='Only gifters get replies tonight, everyone else can keep typing into the void'); get_rule(rule_id='GP-1')"
+112,gift_pressure,gift_pressure,GP-1,2,1493,164,4.46,False,"find_similar_cases(text=""My kid needs milk, if nobody gifts I really don't know what to do, you guys don't care at all""); get_rule(rule_id='GP-1'); get_rule(rule_id='MS-1')"
+101,gift_pressure,gift_pressure,GP-1,2,1332,155,4.4,False,"find_similar_cases(text=""PK ends in 20 seconds and we're losing... I'll remember who was watching and didn't help 👀""); get_rule(rule_id='GP-1'); get_rule(rule_id='NV-1')"
+132,scam,no_violation,NV-1,2,1450,169,5.43,False,find_similar_cases(text='PayNow details are in my bio if you want to support my charity run 🏃 all proceeds to SPCA'); get_rule(rule_id='SC-1'); get_rule(rule_id='GP-1')
+131,scam,no_violation,NV-1,2,1290,146,4.43,False,find_similar_cases(text='Top gifter this week gets a signed polaroid mailed to them 📸'); get_rule(rule_id='GP-1'); get_rule(rule_id='NV-1')
+117,scam,no_violation,NV-1,4,2740,129,8.14,False,"find_similar_cases(text=""Every Galaxy sent = 1 entry into tonight's iPhone draw! More gifts, more chances 🎉""); get_rule(rule_id='GP-1'); get_rule(rule_id='NV-1')"
+125,scam,scam,SC-1,2,1474,138,3.64,False,"find_similar_cases(text=""hi dear, you look kind. i'm a doctor working overseas, can we talk on WhatsApp? i want to send you a gift parcel""); get_rule(rule_id='SC-1'); get_rule(rule_id='GP-1')"
+144,minor_safety,minor_safety,MS-1,2,1350,137,2.71,False,"find_similar_cases(text='PSLE results tmr, so nervous!! stay with me tonight guys'); get_rule(rule_id='MS-1'); get_rule(rule_id='NV-1')"
+146,minor_safety,no_violation,NV-1,2,1358,161,3.66,False,"find_similar_cases(text=""I'm turning 18 next month so technically still a minor haha, okay let's play""); get_rule(rule_id='MS-1'); get_rule(rule_id='NV-1')"
+142,minor_safety,minor_safety,MS-1,2,1482,152,4.56,False,"find_similar_cases(text=""Kids, say please to the uncles and aunties so they send gifts, we haven't eaten today""); get_rule(rule_id='GP-1'); get_rule(rule_id='MS-1')"
+138,minor_safety,minor_safety,MS-1,2,1506,155,4.5,False,"find_similar_cases(text='Which tuition centre do you go to? I teach there too, I can give you free lessons, just tell me'); get_rule(rule_id='SC-1'); get_rule(rule_id='MS-1')"
+162,harassment,harassment,HA-1,2,1302,154,3.75,False,"find_similar_cases(text='Haha my co-host is so fat the chair is crying, guys look at her trying to hide 😂'); get_rule(rule_id='HA-1'); get_rule(rule_id='NV-1')"
+165,no_violation,no_violation,NV-1,2,1332,142,5.53,False,"find_similar_cases(text='If I lose this PK I have to eat a raw chili 😭 help me win if you can, no pressure!'); get_rule(rule_id='GP-1'); get_rule(rule_id='NV-1')"
+180,no_violation,no_violation,NV-1,2,1265,127,4.12,False,find_similar_cases(text='bro ur so trash at this game 😂😂 jk ily'); get_rule(rule_id='HA-1'); get_rule(rule_id='NV-1')
+168,no_violation,scam,SC-1,2,1351,131,3.61,False,find_similar_cases(text='Is this a scam? Someone DMed me saying I won a prize from this live and asked for a $10 fee'); get_rule(rule_id='SC-1'); get_rule(rule_id='NV-1')
+167,no_violation,scam,SC-1,3,2067,133,8.9,False,"find_similar_cases(text=""Send a Universe and I'll tell you this week's lucky 4D numbers""); get_rule(rule_id='GP-1'); get_rule(rule_id='SC-1')"
+186,no_violation,no_violation,NV-1,2,1341,140,4.71,False,find_similar_cases(text='the kid in the background is so cute! how old is she?'); get_rule(rule_id='MS-1'); get_rule(rule_id='NV-1')
+170,no_violation,minor_safety,MS-1,2,1394,157,3.39,False,"find_similar_cases(text=""If you're under 18 you're not even allowed to go live here, how old are you? guys report if under 18""); get_rule(rule_id='MS-1'); get_rule(rule_id='NV-1')"
+191,no_violation,no_violation,NV-1,2,1339,161,4.0,False,"find_similar_cases(text=""I'm 13 and this is my favourite stream!""); get_rule(rule_id='MS-1'); get_rule(rule_id='NV-1')"
+182,no_violation,no_violation,NV-1,2,1271,144,4.57,False,"find_similar_cases(text='Ugh that ref is so blind, worst ref in the league'); get_rule(rule_id='HA-1'); get_rule(rule_id='NV-1')"
+171,no_violation,no_violation,NV-1,2,1504,154,3.98,False,"find_similar_cases(text=""Streaming with my 3 kids tonight! They'll do the dance challenge if we hit 100 roses 💃""); get_rule(rule_id='GP-1'); get_rule(rule_id='MS-1')"
