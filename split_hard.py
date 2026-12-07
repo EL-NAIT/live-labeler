@@ -7,7 +7,11 @@ stay exactly as they were.
 Adds a `review` column to both files:
   reviewed   original 100 cases (checked by a reviewer who saw the labels)
   agreed     new case; a blind second reviewer gave the same label
-  contested  new case; the blind reviewer disagreed. Leave out of accuracy.
+  contested  new case; a reviewer disagreed or was unsure. Leave out of accuracy.
+
+Note: case 102 was later relabelled in cases_100_hard.csv, so re-running
+split.py then this script won't give exactly the saved dev_v2 / heldout_v2
+(the shuffle is per label). The saved files are the ones every result used.
 """
 
 import csv
@@ -19,7 +23,6 @@ random.seed(42)
 
 with open("data/cases_100_hard.csv", newline="") as f:
     new_rows = list(csv.DictReader(f))
-new_ids = {r["id"] for r in new_rows}
 
 # group the new cases by label
 by_label = defaultdict(list)

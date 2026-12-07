@@ -19,7 +19,7 @@ data/dev_v2.csv ──> qa_sampler.py ──> results/qa_queue.csv              
 ```
 python -m venv .venv && source .venv/bin/activate
 pip install google-genai pydantic google-adk sentence-transformers
-export GEMINI_API_KEY=your-key        # needed by workflow_v2.py, agent.py, run.py, check_case.py
+export GEMINI_API_KEY=your-key        # needed by workflow_v2.py, agent.py, run.py
 ```
 
 `eval.py`, `compare.py`, `qa_sampler.py` and the split scripts make no API calls and need no key.
@@ -96,7 +96,7 @@ python qa_sampler.py --sample 100 --seed 7
 
 - `split.py`: made the original 81 dev / 19 held-out split (stratified by label, seed 42). It now writes `dev_v1.csv` / `heldout_v1.csv`, so re-running it can't overwrite the v2 split in use.
 - `split_hard.py`: split the 100 hard cases the same way and added them, making the v2 split `dev_v2.csv` / `heldout_v2.csv` (162 / 38). Refuses to add them twice.
-- `run.py`: the original v1 script (policy v1, first 20 cases). `check_case.py <id>`: re-runs one case and prints why Gemini did or didn't answer (used to diagnose case 12). `hello.py`: first API test.
+- `run.py`: the original v1 script (policy v1, first 20 cases). It silently skipped blocked case 12, which is why workflow v2 escalates blocked cases.
 
 ### Shared code
 
@@ -112,10 +112,10 @@ python qa_sampler.py --sample 100 --seed 7
 ## Results (contested cases left out)
 
 - **Held-out, policy v3 (run once, never used for tuning): 34/35 correct (97.1%; 95% Wilson interval for accuracy about 85% to 99.5%).** The one miss: a scam warning ("never give anyone your OTP") labelled scam at confidence 1.0. One minor-safety case was blocked by Gemini's safety filter and escalated to a human, as designed.
-- Dev: policy v1 144/154, v2 147/154, v3 152/154. v2 against v1: fixed 4, broke 3; v3 against v2: fixed 5, broke 0. v3's wording came from dev errors, so its dev score is optimistic.
-- Calibration: auto-labelling at 0.99 sends 18% of cases to humans and halves unseen mistakes (8 to 4).
+- Dev: policy v1 144/154, v2 147/154, v3 152/154. v2 against v1: fixed 5, broke 2; v3 against v2: fixed 5, broke 0. v3's wording came from dev errors, so its dev score is optimistic.
+- Calibration: auto-labelling at 0.99 sends 18% of cases to humans and nearly halves unseen mistakes (7 to 4), on policy v2.
 - Agent against workflow on the workflow's 29 unsure cases: agent 22 vs workflow 25 correct at 1.9x the tokens, so it isn't used as an automatic second pass.
-- Blind review: AI against AI kappa 0.99; human against model 0.55, so 9 contested cases are left out of scoring.
+- Blind review: AI reviewer against the answer key kappa 0.99 (all 100 hard cases); human reviewer against the answer key 0.55 (the 20 borderline cases), so 9 contested cases are left out of scoring.
 
 ## Limitations and next steps
 

@@ -267,19 +267,25 @@ def save_rows(rows: list[dict], out: str) -> None:
         writer.writerows(rows)
 
 
-def summarise(rows: list[dict]) -> None:
-    """Print accuracy and cost for this agent run."""
+def summarise(rows: list[dict], contested: set[str] = frozenset()) -> None:
+    """Print accuracy and cost for this agent run.
+
+    Contested cases (reviewers disagreed on the true label) are left out of
+    accuracy and the list of misses, the same as eval.py; cost counts every case."""
     total = len(rows)
-    labelled = [r for r in rows if r["predicted"]]
+    scored = [r for r in rows if r["id"] not in contested]
+    if len(scored) < total:
+        print(f"\nLeft out of accuracy: {total - len(scored)} contested")
+    labelled = [r for r in scored if r["predicted"]]
     correct = sum(r["predicted"] == r["true_label"] for r in labelled)
     print(f"\nAccuracy on labelled cases: {correct}/{len(labelled)} "
-          f"({total - len(labelled)} with no usable answer)")
+          f"({len(scored) - len(labelled)} with no usable answer)")
     print(f"Hit the call limit: {sum(r['stopped'] for r in rows)}/{total}")
     calls = sum(r["model_calls"] for r in rows)
     tokens = sum(r["tokens_in"] + r["tokens_out"] for r in rows)
     print(f"Model calls: {calls} ({calls / total:.1f} per case)")
     print(f"Tokens: {tokens} ({tokens / total:.0f} per case)")
-    for r in rows:
+    for r in scored:
         if r["predicted"] != r["true_label"]:
             print(f"  case {r['id']}: true {r['true_label']}, agent {r['predicted'] or '-'}")
 
@@ -348,7 +354,8 @@ async def main() -> None:
         return
     save_rows(rows, out)
     print(f"Saved {len(rows)} rows to {out}")
-    summarise(rows)
+    contested = {c["id"] for c in all_cases if c.get("review") == "contested"}
+    summarise(rows, contested)
 
 
 if __name__ == "__main__":

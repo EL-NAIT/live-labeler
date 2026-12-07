@@ -21,7 +21,7 @@ LABELS = ["gift_pressure", "scam", "minor_safety", "harassment", "no_violation"]
 
 # Routing thresholds, set from the calibration check on the 162-case dev set
 # (python eval.py): at 0.99, about 18% of cases go to humans and unseen mistakes
-# halve (8 to 4). Minor safety stays stricter than the default.
+# drop from 7 to 4 (policy v2). Minor safety stays stricter than the default.
 THRESHOLDS = {"minor_safety": 1.0}
 DEFAULT_THRESHOLD = 0.99
 
