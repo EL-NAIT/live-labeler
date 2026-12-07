@@ -4,7 +4,7 @@ from collections import defaultdict
 
 random.seed(42)
 
-with open("data/cases_100_draft.csv", newline="") as f:
+with open("data/cases_100_moderate.csv", newline="") as f:
     rows = list(csv.DictReader(f))
 fields = list(rows[0].keys())
 
@@ -22,7 +22,8 @@ for label, group in by_label.items():
     dev += group[k:]
 
 for name, data in [("dev", dev), ("heldout", heldout)]:
-    with open(f"data/{name}.csv", "w", newline="") as f:
+    # writes the v1 split (81 / 19); the files in use are the v2 split
+    with open(f"data/{name}_v1.csv", "w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=fields)
         writer.writeheader()
         writer.writerows(data)

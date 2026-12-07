@@ -11,12 +11,13 @@ Adds a `review` column to both files:
 """
 
 import csv
+from pathlib import Path
 import random
 from collections import defaultdict
 
 random.seed(42)
 
-with open("data/cases_hard_100.csv", newline="") as f:
+with open("data/cases_100_hard.csv", newline="") as f:
     new_rows = list(csv.DictReader(f))
 new_ids = {r["id"] for r in new_rows}
 
@@ -35,11 +36,12 @@ for label, group in by_label.items():
 
 fields = list(new_rows[0].keys())  # the original columns plus `review`
 for name, extra in [("dev", new_dev), ("heldout", new_heldout)]:
-    path = f"data/{name}.csv"
-    with open(path, newline="") as f:
+    source = f"data/{name}_v1.csv"  # the v1 split (81 / 19), made by split.py
+    path = f"data/{name}_v2.csv"    # the v2 split: v1 plus the hard cases
+    if Path(path).exists():
+        raise SystemExit(f"{path} already exists; not overwriting it")
+    with open(source, newline="") as f:
         existing = list(csv.DictReader(f))
-    if any(r["id"] in new_ids for r in existing):
-        raise SystemExit(f"{path} already has the new cases; not adding them twice")
     for r in existing:
         r.setdefault("review", "reviewed")
     with open(path, "w", newline="") as f:

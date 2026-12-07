@@ -1,13 +1,13 @@
 """Workflow v2: label each case with Gemini, route it, and log every call.
 
 Pipeline for each case:
-  1. build_instructions  the job description plus the chosen policy (system instruction)
+  1. build_instructions  the task plus the chosen policy (in common.py)
   2. call_model          ask Gemini, retrying on busy-server or rate-limit errors
   3. route               escalate, human_review or auto_label
   4. log_call            append one JSON line per call to logs/runs.jsonl
 
 Usage:
-  python workflow_v2.py --policy v2 --data data/dev.csv
+  python workflow_v2.py --policy v2 --data data/dev_v2.csv
   python workflow_v2.py --policy v1 --limit 5
 """
 
@@ -27,20 +27,16 @@ from google import genai
 from google.genai import errors, types
 
 # This project
+from common import DEFAULT_THRESHOLD, MODEL, THRESHOLDS, build_instructions
 from label import Verdict
 
 
 # ---------- Settings ----------
 
-MODEL = "gemini-3.5-flash-lite"
 MAX_ATTEMPTS = 5          # tries per case on 503 (busy) or 429 (rate limit)
 SLEEP_BETWEEN_CASES = 5   # seconds, to stay under the free-tier rate limit
 
-# Routing thresholds, set from the calibration check on the 162-case dev set
-# (python eval.py): at 0.99, 28 of 154 cases go to humans and unseen mistakes
-# drop from 8 to 4. Minor safety stays stricter than the default.
-THRESHOLDS = {"minor_safety": 1.0}
-DEFAULT_THRESHOLD = 0.99
+# MODEL and the routing thresholds live in common.py, shared with compare.py.
 
 LOG_PATH = Path("logs/runs.jsonl")
 
@@ -69,19 +65,8 @@ class Route(str, Enum):
 
 # ---------- Step 1: instructions ----------
 
-def build_instructions(policy_version: str) -> str:
-    """Build the system instruction that Gemini gets on every call.
-
-    In:  a policy version, e.g. "v2" (reads policy/v2.md).
-    Out: one string: the task, the full policy text, and what to return
-         (rule ID, one-sentence reason, confidence).
-    """
-    policy = Path(f"policy/{policy_version}.md").read_text()
-    return f"""You label TikTok LIVE messages with exactly one category, using the policy below.
-
-{policy}
-
-Give the ID of the rule you applied, a one-sentence reason, and a confidence from 0 to 1."""
+# build_instructions(policy_version) is in common.py: the task, the full policy
+# text, and what to return. It's built once per run in main().
 
 
 # ---------- Step 2: call the model ----------
@@ -201,10 +186,12 @@ def log_call(run_id: str, policy_version: str, case: dict,
 
 # ---------- Step 5: summary ----------
 
-def summarise(rows: list[dict]) -> None:
+def summarise(rows: list[dict], contested: set[str] = frozenset()) -> None:
     """Print how the run went, at the end of main.
 
-    In:  the result rows main built, one per case.
+    In:  the result rows main built, one per case, and the IDs of contested
+         cases (reviewers disagreed on the true label). Those are left out of
+         accuracy and mistakes, the same as eval.py, so the two scripts agree.
     Out: nothing returned; prints
          - how many cases went to each route
          - human workload: escalated + human review, out of all cases
@@ -217,11 +204,14 @@ def summarise(rows: list[dict]) -> None:
     human = counts["escalate"] + counts["human_review"]
     print(f"Human workload: {human}/{total}")
 
-    labelled = [r for r in rows if r["predicted"]]
+    scored = [r for r in rows if r["id"] not in contested]
+    if contested:
+        print(f"Left out of accuracy: {len(rows) - len(scored)} contested")
+    labelled = [r for r in scored if r["predicted"]]
     correct = sum(r["predicted"] == r["true_label"] for r in labelled)
     print(f"Accuracy on labelled cases: {correct}/{len(labelled)}")
 
-    missed = [r for r in rows
+    missed = [r for r in scored
               if r["route"] == "auto_label" and r["predicted"] != r["true_label"]]
     print(f"Wrong AND auto-labelled (no human sees these): {len(missed)}")
     for r in missed:
@@ -235,7 +225,7 @@ def main() -> None:
 
     Options (type them after the command; any you leave out use the default):
       --policy  which policy file to use: "v2" reads policy/v2.md (default v2)
-      --data    which cases to run (default data/dev.csv)
+      --data    which cases to run (default data/dev_v2.csv)
       --limit   only run the first N cases, for a quick test (default: all)
 
     Then for each case:
@@ -244,7 +234,7 @@ def main() -> None:
     """
     parser = argparse.ArgumentParser()
     parser.add_argument("--policy", default="v2", help="policy version, e.g. v1 or v2")
-    parser.add_argument("--data", default="data/dev.csv")
+    parser.add_argument("--data", default="data/dev_v2.csv")
     parser.add_argument("--limit", type=int, help="only run the first N cases")
     args = parser.parse_args()
 
@@ -280,7 +270,8 @@ def main() -> None:
         writer.writeheader()
         writer.writerows(rows)
     print(f"Saved {len(rows)} rows to {out}")
-    summarise(rows)
+    contested = {c["id"] for c in cases if c.get("review") == "contested"}
+    summarise(rows, contested)
 
 
 if __name__ == "__main__":

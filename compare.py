@@ -1,8 +1,8 @@
 """Compare workflow v2 and the agent on the same cases, from their saved results.
 
 Nothing is re-run: both sides are read from files the same way.
-  workflow v2   results/wf2_policy-v2_dev.csv, tokens from logs/runs.jsonl
-  agent         results/agent_dev.csv (tokens are in the CSV)
+  workflow v2   results/wf2_policy-v2_dev_v2.csv, tokens from logs/runs.jsonl
+  agent         results/agent_dev_v2.csv (tokens are in the CSV)
 
 Contested cases are left out, as in eval.py. The rest are grouped so the
 comparison stays honest:
@@ -12,27 +12,21 @@ comparison stays honest:
   other          anything else the agent was run on
 
 A last block covers the cases workflow v2 is unsure about (below its routing
-threshold, read from workflow_v2.py), which is where the agent is meant to work.
+threshold, from common.py, the same values workflow_v2.py routes with), which is where the agent is meant to work.
 
 Usage:
   python compare.py
 """
 
-import ast
-import csv
 import json
 from pathlib import Path
 
-DATA = "data/dev.csv"
-WORKFLOW_RESULTS = "results/wf2_policy-v2_dev.csv"
+from common import DEFAULT_THRESHOLD, THRESHOLDS, load_by_id
+
+DATA = "data/dev_v2.csv"
+WORKFLOW_RESULTS = "results/wf2_policy-v2_dev_v2.csv"
 WORKFLOW_LOG = Path("logs/runs.jsonl")
-AGENT_RESULTS = "results/agent_dev.csv"
-
-
-def load_csv(path: str) -> dict[str, dict]:
-    """Read a CSV into {id: row}."""
-    with open(path, newline="") as f:
-        return {row["id"]: row for row in csv.DictReader(f)}
+AGENT_RESULTS = "results/agent_dev_v2.csv"
 
 
 def workflow_tokens() -> dict[str, int]:
@@ -52,18 +46,6 @@ def workflow_tokens() -> dict[str, int]:
     latest_full = max(r for r, entries in runs.items() if len(entries) == biggest)
     return {e["case_id"]: (e["tokens_in"] or 0) + (e["tokens_out"] or 0)
             for e in runs[latest_full]}
-
-
-def workflow_thresholds() -> tuple[dict, float]:
-    """Read THRESHOLDS and DEFAULT_THRESHOLD straight from workflow_v2.py, so the two
-    files can't disagree. (Parsed, not imported: importing would need an API key.)"""
-    found = {}
-    for node in ast.parse(Path("workflow_v2.py").read_text()).body:
-        if isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Name):
-            name = node.targets[0].id
-            if name in ("THRESHOLDS", "DEFAULT_THRESHOLD"):
-                found[name] = ast.literal_eval(node.value)
-    return found["THRESHOLDS"], found["DEFAULT_THRESHOLD"]
 
 
 def is_unsure(wf_row: dict, thresholds: dict, default: float) -> bool:
@@ -101,11 +83,11 @@ def group_of(case: dict, wf_row: dict) -> str:
 
 
 def main() -> None:
-    cases = load_csv(DATA)
-    wf = load_csv(WORKFLOW_RESULTS)
-    agent = load_csv(AGENT_RESULTS)
+    cases = load_by_id(DATA)
+    wf = load_by_id(WORKFLOW_RESULTS)
+    agent = load_by_id(AGENT_RESULTS)
     wf_tok = workflow_tokens()
-    thresholds, default = workflow_thresholds()
+    thresholds, default = THRESHOLDS, DEFAULT_THRESHOLD
     unsure_rows = []
 
     groups: dict[str, list[dict]] = {}

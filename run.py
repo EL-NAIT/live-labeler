@@ -2,11 +2,16 @@ import csv
 import time
 from google.genai import types
 from google.genai import errors
-from label import client, INSTRUCTIONS, Verdict
+from google import genai
 
-MODEL = "gemini-3.5-flash-lite"
+from common import MODEL, build_instructions
+from label import Verdict
 
-with open("data/cases.csv", newline="") as f:
+# The original v1 script: policy v1, data/cases_v1.csv (the first 20 cases).
+client = genai.Client()
+INSTRUCTIONS = build_instructions("v1")
+
+with open("data/cases_v1.csv", newline="") as f:
     cases = list(csv.DictReader(f))
 
 
@@ -51,7 +56,7 @@ for case in cases:
     print(case["id"], case["true_label"], "->", verdict.label.value)
     time.sleep(5)
 
-with open("results/run_policy_v1.csv", "w", newline="") as f:
+with open("results/wf1_policy-v1_cases_v1.csv", "w", newline="") as f:
     writer = csv.DictWriter(f, fieldnames=results[0].keys())
     writer.writeheader()
     writer.writerows(results)

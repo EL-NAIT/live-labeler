@@ -25,7 +25,7 @@ import math
 import random
 from collections import Counter, defaultdict
 
-LABELS = ["gift_pressure", "scam", "minor_safety", "harassment", "no_violation"]
+from common import LABELS, load_cases
 ERROR_RATE = {"clear": 0.05, "tricky": 0.15, "borderline": 0.25}
 # Root-cause type for a mistake, by how hard the case is (the error taxonomy)
 CAUSE = {"clear": "slip (careless mistake)",
@@ -66,14 +66,13 @@ def wilson(errors: int, n: int, z: float = 1.96) -> tuple[float, float]:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--data", default="data/dev.csv")
+    parser.add_argument("--data", default="data/dev_v2.csv")
     parser.add_argument("--sample", type=int, default=40, help="how many cases QA re-checks")
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
     rng = random.Random(args.seed)
 
-    with open(args.data, newline="") as f:
-        cases = [c for c in csv.DictReader(f) if c.get("review") != "contested"]
+    cases = [c for c in load_cases(args.data) if c.get("review") != "contested"]
 
     # 1. Simulate the moderators' decisions
     decisions = simulate_moderators(cases, rng)

@@ -1,7 +1,7 @@
 """Agent for unsure cases: investigates with read-only tools, then recommends a label.
 
 Tools:
-  get_rule            look up one rule (or the precedence order) in policy/v2.md
+  get_rule            look up one rule (or the precedence order) in the policy (AGENT_POLICY)
   find_similar_cases  the 3 dev cases closest in meaning, with their correct labels
 
 Pipeline for each case (like workflow_v2.py):
@@ -10,7 +10,7 @@ Pipeline for each case (like workflow_v2.py):
 Usage:
   python agent.py --ids 19                          # one case
   python agent.py --difficulty borderline --ids 19 74
-  python agent.py --data data/heldout.csv --difficulty borderline
+  python agent.py --data data/heldout_v2.csv --difficulty borderline
   python agent.py --difficulty borderline --ids 19 74 --resume   # skip cases already logged
 """
 
@@ -30,14 +30,17 @@ from google.adk.runners import InMemoryRunner
 from google.genai import errors, types
 from sentence_transformers import SentenceTransformer
 
-POLICY_TEXT = Path("policy/v2.md").read_text()
+from common import MODEL, load_cases, load_policy
+
+# The agent was built and measured with policy v2; change this to try v3.
+AGENT_POLICY = "v2"
+POLICY_TEXT = load_policy(AGENT_POLICY)
 
 # Small multilingual embedding model, run locally (handles Singlish and Malay too).
 EMBED_MODEL = SentenceTransformer("paraphrase-multilingual-MiniLM-L12-v2")
 
 # Precedents come from the dev set only, never held-out.
-with open("data/dev.csv", newline="") as f:
-    DEV_CASES = list(csv.DictReader(f))
+DEV_CASES = load_cases("data/dev_v2.csv")
 # Embed every dev case once at start-up, not on every lookup.
 DEV_VECTORS = EMBED_MODEL.encode([c["text"] for c in DEV_CASES])
 
@@ -82,7 +85,6 @@ def find_similar_cases(text: str) -> list[dict]:
 
 # ---------- The agent ----------
 
-MODEL = "gemini-3.5-flash-lite"
 
 INVESTIGATOR_INSTRUCTION = """You investigate one unsure TikTok LIVE case for a human moderator.
 The message comes with its speaker (streamer or viewer).
@@ -286,7 +288,7 @@ async def main() -> None:
     """Run the agent on the chosen cases and save a results CSV.
 
     Options (any you leave out use the default):
-      --data        which cases to read (default data/dev.csv)
+      --data        which cases to read (default data/dev_v2.csv)
       --ids         run these case IDs
       --difficulty  also run every case with this difficulty, e.g. borderline
       --resume      reuse cases already in logs/agent_runs.jsonl instead of re-running
@@ -296,7 +298,7 @@ async def main() -> None:
     Saves results/agent_<data>.csv (one row per case), updated after every case.
     """
     parser = argparse.ArgumentParser()
-    parser.add_argument("--data", default="data/dev.csv")
+    parser.add_argument("--data", default="data/dev_v2.csv")
     parser.add_argument("--ids", nargs="+", default=[], help="case IDs to run")
     parser.add_argument("--difficulty", help="also run all cases with this difficulty")
     parser.add_argument("--resume", action="store_true",
@@ -305,8 +307,7 @@ async def main() -> None:
     if not args.ids and not args.difficulty:
         parser.error("give --ids and/or --difficulty")
 
-    with open(args.data, newline="") as f:
-        all_cases = list(csv.DictReader(f))
+    all_cases = load_cases(args.data)
     known = {c["id"] for c in all_cases}
     missing = [i for i in args.ids if i not in known]
     if missing:

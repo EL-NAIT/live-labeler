@@ -11,26 +11,20 @@ Prints:
 
 Usage:
   python eval.py                                              # policy v2 run on dev
-  python eval.py --results results/wf2_policy-v1_dev.csv
-  python eval.py --against results/wf2_policy-v1_dev.csv      # v2 versus v1
+  python eval.py --results results/wf2_policy-v1_dev_v2.csv
+  python eval.py --against results/wf2_policy-v1_dev_v2.csv      # v2 versus v1
 """
 
 import argparse
-import csv
 from collections import Counter
 
-LABELS = ["gift_pressure", "scam", "minor_safety", "harassment", "no_violation"]
+from common import LABELS, load_by_id
+
 SHORT = {"gift_pressure": "GP", "scam": "SC", "minor_safety": "MS",
          "harassment": "HA", "no_violation": "NV", "": "none"}
 # Confidence buckets, low to high: (name, lowest value included)
 BUCKETS = [("< 0.80", 0.0), ("0.80-0.89", 0.80), ("0.90-0.94", 0.90),
            ("0.95-0.99", 0.95), ("1.0", 1.0)]
-
-
-def load(path: str) -> dict[str, dict]:
-    """Read a CSV into {id: row}."""
-    with open(path, newline="") as f:
-        return {row["id"]: row for row in csv.DictReader(f)}
 
 
 def scored_rows(results: dict, cases: dict, include_contested: bool) -> tuple[list, Counter]:
@@ -137,15 +131,15 @@ def regression(new: dict, old: dict, cases: dict, include_contested: bool) -> No
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--results", default="results/wf2_policy-v2_dev.csv")
-    parser.add_argument("--data", default="data/dev.csv")
+    parser.add_argument("--results", default="results/wf2_policy-v2_dev_v2.csv")
+    parser.add_argument("--data", default="data/dev_v2.csv")
     parser.add_argument("--against", help="an older results CSV to compare case by case")
     parser.add_argument("--include-contested", action="store_true",
                         help="also score contested cases (off by default)")
     args = parser.parse_args()
 
-    cases = load(args.data)
-    results = load(args.results)
+    cases = load_by_id(args.data)
+    results = load_by_id(args.results)
     missing = set(results) - set(cases)
     if missing:
         parser.error(f"results have IDs not in {args.data}: {sorted(missing)[:5]}")
@@ -161,7 +155,7 @@ def main() -> None:
     by_difficulty(rows)
     calibration(rows)
     if args.against:
-        regression(results, load(args.against), cases, args.include_contested)
+        regression(results, load_by_id(args.against), cases, args.include_contested)
 
 
 if __name__ == "__main__":
