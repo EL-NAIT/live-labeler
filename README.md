@@ -83,7 +83,7 @@ python compare.py
 ### `qa_sampler.py`: how QA would check the labels
 
 **Why:** in production nobody knows the true label, so quality is estimated from a re-checked sample.
-**What it does:** simulates moderators labelling the dev cases with about 10% mistakes (more on hard cases), samples cases to re-check grouped by the moderator's label with minor safety oversampled, estimates the overall error rate weighted back to real shares with a 95% Wilson interval, and counts the errors found by cause. Root causes are assigned from difficulty as a stand-in; a real reviewer would tag them.
+**What it does:** simulates moderators labelling the dev cases with about 10% mistakes (more on hard cases), samples cases to re-check grouped by the moderator's label with minor safety oversampled, estimates the overall error rate weighted back to real shares, plus a 95% confidence interval on the sample rate, and counts the errors found by cause. Root causes are assigned from difficulty as a stand-in; a real reviewer would tag them.
 
 ```
 python qa_sampler.py                    # re-check 40 cases
@@ -111,7 +111,7 @@ python qa_sampler.py --sample 100 --seed 7
 
 ## Results (contested cases left out)
 
-- **Held-out, policy v3 (run once, never used for tuning): 34/35 correct (97.1%; 95% Wilson interval for accuracy about 85% to 99.5%).** The one miss: a scam warning ("never give anyone your OTP") labelled scam at confidence 1.0. One minor-safety case was blocked by Gemini's safety filter and escalated to a human, as designed.
+- **Held-out, policy v3 (run once, never used for tuning): 34/35 correct (97.1%; 95% confidence interval for accuracy about 92% to 100%).** The one miss: a scam warning ("never give anyone your OTP") labelled scam at confidence 1.0. One minor-safety case was blocked by Gemini's safety filter and escalated to a human, as designed.
 - Dev: policy v1 144/154, v2 147/154, v3 152/154. v2 against v1: fixed 5, broke 2; v3 against v2: fixed 5, broke 0. v3's wording came from dev errors, so its dev score is optimistic.
 - Calibration: auto-labelling at 0.99 sends 18% of cases to humans and nearly halves unseen mistakes (7 to 4), on policy v2.
 - Agent against workflow on the workflow's 29 unsure cases: agent 22 vs workflow 25 correct at 1.9x the tokens, so it isn't used as an automatic second pass.

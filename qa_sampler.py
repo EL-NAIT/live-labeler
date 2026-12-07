@@ -10,7 +10,7 @@ it is what a real QA team would do.
                 random share; minor_safety is oversampled because misses there cost most.
   3. Re-check   a QA reviewer checks the sampled cases against the answer key.
   4. Estimate   error rate per group, then the overall rate weighted back to each
-                group's real share, with a 95% Wilson interval. Because this is a
+                group's real share, with a 95% confidence interval. Because this is a
                 simulation, it also prints the true rate, so you can see if sampling worked.
   5. Root cause count the errors found by type, so you know what to fix first.
 
@@ -53,15 +53,14 @@ def allocate(groups: dict[str, list], total: int) -> dict[str, int]:
             for g in groups}
 
 
-def wilson(errors: int, n: int, z: float = 1.96) -> tuple[float, float]:
-    """95% Wilson interval for a proportion. Unlike p ± 1.96·SE, it stays inside
-    0 to 1 and behaves when errors are rare or the sample is small."""
+def confidence_interval(errors: int, n: int, z: float = 1.96) -> tuple[float, float]:
+    """95% confidence interval for an error rate: p ± 1.96 × √(p(1 − p) / n),
+    clipped to 0–100%. Rough when n is small or errors are rare."""
     if n == 0:
         return 0.0, 1.0
     p = errors / n
-    centre = (p + z * z / (2 * n)) / (1 + z * z / n)
-    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)
-    return max(0.0, centre - half), min(1.0, centre + half)
+    half = z * math.sqrt(p * (1 - p) / n)
+    return max(0.0, p - half), min(1.0, p + half)
 
 
 def main() -> None:
@@ -111,9 +110,9 @@ def main() -> None:
 
     found = sum(q["error"] for q in queue)
     naive = found / len(queue)
-    lo, hi = wilson(found, len(queue))
+    lo, hi = confidence_interval(found, len(queue))
     true_rate = sum(d["moderator_label"] != d["true_label"] for d in decisions) / total_n
-    print(f"\nPooled sample rate (biased by oversampling): {naive:.1%}  (95% Wilson {lo:.1%} to {hi:.1%})")
+    print(f"\nPooled sample rate (biased by oversampling): {naive:.1%}  (95% confidence interval {lo:.1%} to {hi:.1%})")
     print(f"Weighted estimate (each group at its real share): {weighted:.1%}")
     print(f"True error rate (only known because this is a simulation): {true_rate:.1%}")
 
